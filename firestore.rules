@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: check if request comes from an authenticated admin
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // ── Public reads for published content ──────────────────────────────────
+
+    match /articles/{docId} {
+      allow read: if resource.data.status == 'published';
+      allow write: if isAdmin();
+    }
+
+    match /solutions/{docId} {
+      allow read: if resource.data.status == 'published';
+      allow write: if isAdmin();
+    }
+
+    match /projects/{docId} {
+      allow read: if resource.data.status == 'published';
+      allow write: if isAdmin();
+    }
+
+    match /categories/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /partners/{docId} {
+      allow read: if resource.data.status == 'published';
+      allow write: if isAdmin();
+    }
+
+    match /siteSettings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ── Contact submissions (public write, admin read) ─────────────────────
+
+    match /contacts/{docId} {
+      allow create: if request.auth == null || request.auth != null; // anyone can submit
+      allow read, update, delete: if isAdmin();
+    }
+
+    // ── Admin-only collections ─────────────────────────────────────────────
+
+    match /admins/{docId} {
+      allow read: if request.auth != null && request.auth.uid == docId;
+      allow write: if false; // manage via Firebase Console only
+    }
+
+    match /media/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /analytics/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    // ── Deny everything else ───────────────────────────────────────────────
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

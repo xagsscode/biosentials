@@ -1,0 +1,34 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Helper: check admin via custom claim or auth
+    function isAuth() {
+      return request.auth != null;
+    }
+
+    // Public images readable by all
+    match /uploads/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAuth();
+      allow delete: if isAuth();
+    }
+
+    match /articles/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAuth();
+      allow delete: if isAuth();
+    }
+
+    match /projects/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAuth();
+      allow delete: if isAuth();
+    }
+
+    // Deny everything else
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
