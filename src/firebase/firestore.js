@@ -54,12 +54,20 @@ export const deleteDocument = (collectionName, id) =>
   deleteDoc(doc(db, collectionName, id));
 
 // ── Articles ─────────────────────────────────────────────────────────────────
-export const getPublishedArticles = (limitCount = 10) =>
-  getCollection('articles', [
+export const getPublishedArticles = async (limitCount = 50) => {
+  // Use only the where filter — no orderBy — to avoid requiring a composite index.
+  // Sort client-side by publishedAt descending.
+  const results = await getCollection('articles', [
     where('status', '==', 'published'),
-    orderBy('publishedAt', 'desc'),
-    limit(limitCount),
   ]);
+  return results
+    .sort((a, b) => {
+      const aTime = a.publishedAt?.seconds ?? a.publishedAt?.toMillis?.() / 1000 ?? 0;
+      const bTime = b.publishedAt?.seconds ?? b.publishedAt?.toMillis?.() / 1000 ?? 0;
+      return bTime - aTime;
+    })
+    .slice(0, limitCount);
+};
 
 export const getArticleBySlug = async (slug) => {
   const results = await getCollection('articles', [
