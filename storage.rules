@@ -2,12 +2,11 @@ rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
 
-    // Helper: check admin via custom claim or auth
     function isAuth() {
       return request.auth != null;
     }
 
-    // Public images readable by all
+    // Public content — media, article images, project images
     match /uploads/{allPaths=**} {
       allow read: if true;
       allow write: if isAuth();
@@ -23,6 +22,14 @@ service firebase.storage {
     match /projects/{allPaths=**} {
       allow read: if true;
       allow write: if isAuth();
+      allow delete: if isAuth();
+    }
+
+    // Expert CVs — write by anyone (for form submission), read only by authenticated admins
+    match /experts/cvs/{fileName} {
+      allow create: if request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('application/(pdf|msword|vnd\\.openxmlformats-officedocument\\.wordprocessingml\\.document)');
+      allow read: if isAuth();
       allow delete: if isAuth();
     }
 

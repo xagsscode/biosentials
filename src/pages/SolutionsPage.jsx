@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
-  Leaf, Beaker, Sprout, Apple, RefreshCw, TrendingUp, Building2, GraduationCap, Globe, Layers, ArrowRight
+  Leaf, Beaker, Sprout, Apple, RefreshCw, TrendingUp, Building2, GraduationCap, Globe, Layers, ArrowRight, Users
 } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import CTASection from '../components/CTASection';
@@ -119,6 +119,24 @@ const solutions = [
     disclaimer: 'The international organisation retains ownership and control of its funds and approves payments in accordance with the applicable mandate, procedures and controls.',
   },
   {
+    id: 'training-hcd',
+    icon: Users,
+    color: '#1a5c38',
+    title: 'Training & Human Capital Development',
+    subtitle: 'Building the People Behind Innovation',
+    desc: 'Biosentials designs and delivers practical training and human capital development programmes that equip researchers, technicians, farmers, entrepreneurs, young professionals and institutions with the knowledge and skills to adopt, develop and scale science-led solutions.',
+    items: [
+      'Biotechnology & scientific training',
+      'Agrifood & production skills',
+      'Technology & innovation training',
+      'Technology commercialisation',
+      'Entrepreneurship & enterprise development',
+      'Youth & workforce development',
+      'Institutional capacity building',
+    ],
+    cta: { label: 'Explore Training & Human Capital Development', to: '/training-human-capital' },
+  },
+  {
     id: 'capacity-development',
     icon: GraduationCap,
     color: '#1a5c38',
@@ -218,6 +236,17 @@ export default function SolutionsPage() {
                     <p className="text-amber-800 text-xs leading-relaxed">
                       <strong>Note:</strong> {sol.disclaimer}
                     </p>
+                  </div>
+                )}
+                {sol.cta && (
+                  <div className="mt-6 pt-5 border-t border-gray-200">
+                    <Link
+                      to={sol.cta.to}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1a5c38] text-white text-sm font-semibold rounded-full hover:bg-[#0f3d24] transition-colors"
+                    >
+                      {sol.cta.label}
+                      <ArrowRight size={14} />
+                    </Link>
                   </div>
                 )}
               </motion.div>

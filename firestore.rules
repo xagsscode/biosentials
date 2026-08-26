@@ -40,10 +40,17 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // ── Contact submissions (public write, admin read) ─────────────────────
+    // ── Contact submissions (public write, admin read/update/delete) ─────────
 
     match /contacts/{docId} {
-      allow create: if request.auth == null || request.auth != null; // anyone can submit
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // ── Expert registrations (public create, admin-only read/update/delete) ──
+
+    match /experts/{docId} {
+      allow create: if true;
       allow read, update, delete: if isAdmin();
     }
 

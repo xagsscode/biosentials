@@ -3,7 +3,7 @@ import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   LayoutDashboard, FileText, MessageSquare, Image, Settings,
-  LogOut, Menu, X, Lightbulb, Layers, ExternalLink, ChevronRight,
+  LogOut, Menu, X, Lightbulb, Layers, ExternalLink, ChevronRight, UserCheck,
 } from 'lucide-react';
 import { logout } from '../../firebase/auth';
 import { useAuth } from '../../context/AuthContext';
@@ -15,6 +15,7 @@ const navItems = [
   { icon: Layers, label: 'Solutions', to: '/admin/solutions' },
   { icon: Lightbulb, label: 'Projects', to: '/admin/projects' },
   { icon: MessageSquare, label: 'Enquiries', to: '/admin/contacts' },
+  { icon: UserCheck, label: 'Expert Registry', to: '/admin/experts' },
   { icon: Image, label: 'Media', to: '/admin/media' },
   { icon: Settings, label: 'Settings', to: '/admin/settings' },
 ];

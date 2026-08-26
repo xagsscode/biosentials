@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowRight, Microscope, Leaf, FlaskConical, Globe, TrendingUp,
-  ShieldCheck, Users, Sprout, Beaker, Factory, BookOpen
+  ShieldCheck, Users, Sprout, Beaker, Factory, BookOpen, GraduationCap, UserCheck,
 } from 'lucide-react';
 import CTASection from '../components/CTASection';
 import logo from '../assets/logo2.png';
@@ -488,6 +488,145 @@ function FARACredibility() {
   );
 }
 
+function TrainingCTA() {
+  return (
+    <section className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-2 gap-10 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <span className="inline-block px-4 py-1.5 bg-[#1a5c38]/10 text-[#1a5c38] text-xs font-semibold rounded-full tracking-wider uppercase mb-5">
+              Training & Human Capital Development
+            </span>
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-[#0f3d24] mb-5 leading-tight">
+              Building skills for a science-led future.
+            </h2>
+            <p className="text-gray-600 leading-relaxed mb-8">
+              From biotechnology and agrifood innovation to enterprise development and technology
+              deployment, Biosentials designs practical learning programmes that strengthen technical
+              skills, institutional capacity and pathways to employment.
+            </p>
+            <Link
+              to="/training-human-capital"
+              className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#1a5c38] text-white font-semibold rounded-full hover:bg-[#0f3d24] transition-colors"
+            >
+              Explore Our Training Programmes
+              <ArrowRight size={16} />
+            </Link>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="grid sm:grid-cols-2 gap-4"
+          >
+            {[
+              { icon: FlaskConical, label: 'Biotechnology & Scientific Training' },
+              { icon: Sprout, label: 'Agrifood & Production Skills' },
+              { icon: TrendingUp, label: 'Technology Commercialisation' },
+              { icon: Users, label: 'Youth & Workforce Development' },
+              { icon: GraduationCap, label: 'Entrepreneurship & Enterprise' },
+              { icon: Globe, label: 'Institutional Capacity Building' },
+            ].map((item, i) => (
+              <motion.div
+                key={item.label}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}
+                className="flex items-center gap-3 p-4 bg-[#f8f6f0] rounded-xl border border-gray-100"
+              >
+                <div className="w-9 h-9 bg-[#e8f5ee] rounded-lg flex items-center justify-center flex-shrink-0">
+                  <item.icon size={18} className="text-[#1a5c38]" />
+                </div>
+                <p className="text-gray-700 text-sm font-medium leading-tight">{item.label}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ExpertNetworkCTA() {
+  return (
+    <section
+      className="py-20 relative overflow-hidden"
+      style={{ background: 'linear-gradient(135deg, #0a2c1a 0%, #0f3d24 60%, #1a5c38 100%)' }}
+    >
+      <div
+        className="absolute inset-0 opacity-[0.06]"
+        style={{
+          backgroundImage: 'radial-gradient(circle, #ffffff 1px, transparent 1px)',
+          backgroundSize: '36px 36px',
+        }}
+      />
+      <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-[#c9860a]/10 -translate-y-1/2 translate-x-1/3" />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-white"
+          >
+            <span className="inline-block px-4 py-1.5 bg-white/15 text-green-100 text-xs font-semibold rounded-full tracking-wider uppercase mb-5">
+              Join Our Expert Network
+            </span>
+            <h2 className="font-display text-3xl md:text-4xl font-bold mb-5 leading-tight">
+              Your expertise can help turn science into practical impact.
+            </h2>
+            <p className="text-green-200 leading-relaxed mb-8">
+              Biosentials welcomes researchers, technical specialists, consultants, trainers and
+              professionals across science, technology, agrifood innovation and enterprise development.
+            </p>
+            <Link
+              to="/join-our-experts"
+              className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#c9860a] text-white font-semibold rounded-full hover:bg-[#b5780a] transition-colors"
+            >
+              Join Our Experts
+              <ArrowRight size={16} />
+            </Link>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="grid sm:grid-cols-2 gap-3"
+          >
+            {[
+              'Biotechnology specialists', 'Plant scientists & agronomists',
+              'Food scientists & nutritionists', 'Environmental & soil scientists',
+              'Technology & commercialisation', 'Trainers & educators',
+              'Researchers & consultants', 'Programme managers',
+            ].map((label, i) => (
+              <motion.div
+                key={label}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.06 }}
+                className="flex items-center gap-2.5 p-3 bg-white/10 rounded-xl border border-white/15"
+              >
+                <UserCheck size={15} className="text-[#c9860a] flex-shrink-0" />
+                <p className="text-green-100 text-sm">{label}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function HomePage() {
   return (
     <>
@@ -496,7 +635,9 @@ export default function HomePage() {
       <WhoWeAre />
       <OurSolutions />
       <BiofactoryHighlight />
+      <TrainingCTA />
       <FARACredibility />
+      <ExpertNetworkCTA />
       <CTASection />
     </>
   );

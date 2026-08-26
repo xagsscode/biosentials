@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { Mail, MapPin } from 'lucide-react';
 import logo from '../assets/logo1.png';
 
 export default function Footer() {
@@ -20,19 +19,12 @@ export default function Footer() {
             <p className="text-green-200 text-sm leading-relaxed mb-5">
               Science-led agrifood biotechnology for a more productive, resilient and circular Africa.
             </p>
-            <div className="space-y-2 text-sm text-green-200">
-              <div className="flex items-start gap-2">
-                <MapPin size={14} className="mt-0.5 flex-shrink-0 text-[#c9860a]" />
-                <span>No. 254 Danhassan Street, Off Zaria Road, Kano, Kano State, Nigeria</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Mail size={14} className="flex-shrink-0 text-[#c9860a]" />
-                <a href="mailto:biosentials@gmail.com" className="hover:text-white transition-colors">
-                  biosentials@gmail.com
-                </a>
-              </div>
-            </div>
-            <p className="text-green-300 text-xs mt-4">CAC Reg. No.: 1303133</p>
+            <Link
+              to="/contact"
+              className="inline-block px-5 py-2.5 bg-[#c9860a] text-white text-sm font-semibold rounded-full hover:bg-[#b5780a] transition-colors"
+            >
+              Get In Touch
+            </Link>
           </div>
 
           {/* Company links */}
@@ -42,6 +34,7 @@ export default function Footer() {
               {[
                 { label: 'About Biosentials', to: '/about' },
                 { label: 'Solutions', to: '/solutions' },
+                { label: 'Training & Human Capital', to: '/training-human-capital' },
                 { label: 'Partners', to: '/partners' },
                 { label: 'Insights', to: '/insights' },
                 { label: 'Contact Us', to: '/contact' },
@@ -80,17 +73,17 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* CTA */}
+          {/* Join Experts CTA */}
           <div>
-            <h4 className="font-semibold text-white mb-4 text-sm uppercase tracking-wider">Partnership</h4>
+            <h4 className="font-semibold text-white mb-4 text-sm uppercase tracking-wider">Expert Network</h4>
             <p className="text-green-200 text-sm mb-4 leading-relaxed">
-              Have a scientific, technological or commercial challenge? Talk to Biosentials.
+              Are you a researcher, specialist or technical expert? Join our growing network of professionals.
             </p>
             <Link
-              to="/contact"
-              className="inline-block px-5 py-2.5 bg-[#c9860a] text-white text-sm font-semibold rounded-full hover:bg-[#b5780a] transition-colors"
+              to="/join-our-experts"
+              className="inline-block px-5 py-2.5 bg-white/15 text-white text-sm font-semibold rounded-full hover:bg-white/25 transition-colors border border-white/20"
             >
-              Partnership Enquiries
+              Join Our Experts
             </Link>
           </div>
         </div>
@@ -102,9 +95,7 @@ export default function Footer() {
           <p className="text-green-300 text-xs">
             © 2026 Biosentials Global Services Ltd. All rights reserved.
           </p>
-          <p className="text-green-400 text-xs">
-            CAC Registration No. 1303133 · Nigeria
-          </p>
+          <p className="text-green-400 text-xs">Nigeria</p>
         </div>
       </div>
     </footer>

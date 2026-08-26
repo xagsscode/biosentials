@@ -13,6 +13,8 @@ import PartnersPage from './pages/PartnersPage';
 import InsightsPage from './pages/InsightsPage';
 import ArticlePage from './pages/ArticlePage';
 import ContactPage from './pages/ContactPage';
+import TrainingPage from './pages/TrainingPage';
+import JoinExpertsPage from './pages/JoinExpertsPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 // Admin pages
@@ -26,6 +28,7 @@ import AdminMedia from './admin/pages/AdminMedia';
 import AdminSettings from './admin/pages/AdminSettings';
 import AdminSolutions from './admin/pages/AdminSolutions';
 import AdminProjects from './admin/pages/AdminProjects';
+import AdminExperts from './admin/pages/AdminExperts';
 
 function ProtectedRoute({ children }) {
   const { user, isAdmin, loading } = useAuth();
@@ -60,6 +63,8 @@ export default function App() {
             <Route path="/insights" element={<InsightsPage />} />
             <Route path="/insights/:slug" element={<ArticlePage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/training-human-capital" element={<TrainingPage />} />
+            <Route path="/join-our-experts" element={<JoinExpertsPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
 
@@ -83,6 +88,7 @@ export default function App() {
             <Route path="media" element={<AdminMedia />} />
             <Route path="solutions" element={<AdminSolutions />} />
             <Route path="projects" element={<AdminProjects />} />
+            <Route path="experts" element={<AdminExperts />} />
             <Route path="settings" element={<AdminSettings />} />
           </Route>
         </Routes>
