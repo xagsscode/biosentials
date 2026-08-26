@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import logo from '../assets/logo1.png';
 
 const navLinks = [
+  { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
   { label: 'Solutions', to: '/solutions' },
   {
@@ -17,9 +18,7 @@ const navLinks = [
   { label: 'Projects', to: '/projects' },
   { label: 'Partners', to: '/partners' },
   { label: 'Insights', to: '/insights' },
-  { label: 'Training & Human Capital', to: '/training-human-capital' },
-  { label: 'Join Our Experts', to: '/join-our-experts' },
-  { label: 'Contact', to: '/contact' },
+  { label: 'Training', to: '/training-human-capital' },
 ];
 
 export default function Navbar() {
@@ -57,7 +56,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+          <nav className="hidden lg:flex items-center gap-1">
             {navLinks.map((link) =>
               link.children ? (
                 <div
@@ -66,9 +65,9 @@ export default function Navbar() {
                   onMouseEnter={() => setDropdown(link.label)}
                   onMouseLeave={() => setDropdown(null)}
                 >
-                  <button className="flex items-center gap-1 px-2.5 py-2 text-sm font-medium text-gray-700 hover:text-[#1a5c38] transition-colors rounded-md hover:bg-[#e8f5ee]">
+                  <button className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 hover:text-[#1a5c38] transition-colors rounded-md hover:bg-[#e8f5ee]">
                     {link.label}
-                    <ChevronDown size={13} />
+                    <ChevronDown size={14} />
                   </button>
                   <AnimatePresence>
                     {dropdown === link.label && (
@@ -98,27 +97,13 @@ export default function Navbar() {
                     )}
                   </AnimatePresence>
                 </div>
-              ) : link.to === '/join-our-experts' ? (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  className={({ isActive }) =>
-                    `px-2.5 py-2 text-sm font-semibold rounded-md transition-colors ${
-                      isActive
-                        ? 'text-[#c9860a] bg-amber-50'
-                        : 'text-[#c9860a] hover:bg-amber-50'
-                    }`
-                  }
-                >
-                  {link.label}
-                </NavLink>
               ) : (
                 <NavLink
                   key={link.to}
                   to={link.to}
                   end={link.to === '/'}
                   className={({ isActive }) =>
-                    `px-2.5 py-2 text-sm font-medium rounded-md transition-colors ${
+                    `px-3 py-2 text-sm font-medium rounded-md transition-colors ${
                       isActive
                         ? 'text-[#1a5c38] bg-[#e8f5ee]'
                         : 'text-gray-700 hover:text-[#1a5c38] hover:bg-[#e8f5ee]'
@@ -130,10 +115,10 @@ export default function Navbar() {
               )
             )}
             <Link
-              to="/contact"
-              className="ml-2 px-4 py-2 bg-[#1a5c38] text-white text-sm font-semibold rounded-full hover:bg-[#0f3d24] transition-colors whitespace-nowrap"
+              to="/join-our-experts"
+              className="ml-3 px-5 py-2 bg-[#1a5c38] text-white text-sm font-semibold rounded-full hover:bg-[#0f3d24] transition-colors whitespace-nowrap"
             >
-              Partner With Us
+              Join Our Experts
             </Link>
           </nav>
 
@@ -204,20 +189,6 @@ export default function Navbar() {
                       )}
                     </AnimatePresence>
                   </div>
-                ) : link.to === '/join-our-experts' ? (
-                  <NavLink
-                    key={link.to}
-                    to={link.to}
-                    className={({ isActive }) =>
-                      `block px-3 py-2.5 text-sm font-semibold rounded-md transition-colors ${
-                        isActive
-                          ? 'text-[#c9860a] bg-amber-50'
-                          : 'text-[#c9860a] hover:bg-amber-50'
-                      }`
-                    }
-                  >
-                    ✦ {link.label}
-                  </NavLink>
                 ) : (
                   <NavLink
                     key={link.to}
@@ -237,10 +208,10 @@ export default function Navbar() {
               )}
               <div className="pt-3">
                 <Link
-                  to="/contact"
+                  to="/join-our-experts"
                   className="block w-full text-center px-5 py-2.5 bg-[#1a5c38] text-white text-sm font-semibold rounded-full hover:bg-[#0f3d24] transition-colors"
                 >
-                  Partner With Us
+                  Join Our Experts
                 </Link>
               </div>
             </div>
