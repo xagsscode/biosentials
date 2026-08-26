@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Plus, Search, Edit, Trash2, Eye, EyeOff, FileText } from 'lucide-react';
-import { getCollection, deleteDocument, updateDocument } from '../../firebase/firestore';
+import { getCollection, deleteDocument, updateDocument, serverTimestamp } from '../../firebase/firestore';
 
 function ConfirmDialog({ message, onConfirm, onCancel }) {
   return (
@@ -74,7 +74,7 @@ export default function AdminArticles() {
     const newStatus = article.status === 'published' ? 'draft' : 'published';
     const updateData = { status: newStatus };
     if (newStatus === 'published' && !article.publishedAt) {
-      updateData.publishedAt = new Date();
+      updateData.publishedAt = serverTimestamp();
     }
     try {
       await updateDocument('articles', article.id, updateData);

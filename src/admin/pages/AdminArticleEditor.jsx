@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Save, ArrowLeft, Upload, Eye, EyeOff, X } from 'lucide-react';
 import {
-  getDocument, addDocument, updateDocument, setDocument
+  getDocument, addDocument, updateDocument, serverTimestamp
 } from '../../firebase/firestore';
 import { uploadFile } from '../../firebase/storage';
 
@@ -107,22 +107,28 @@ export default function AdminArticleEditor() {
     setErrors({});
     setSaving(true);
 
+    const isPublishing = publishNow || form.status === 'published';
+
     const data = {
       ...form,
-      status: publishNow ? 'published' : form.status,
-      ...(publishNow && !form.publishedAt ? { publishedAt: new Date() } : {}),
+      status: isPublishing ? 'published' : 'draft',
+      // Always set publishedAt when publishing, using serverTimestamp so Firestore ordering works
+      ...(isPublishing && !form.publishedAt ? { publishedAt: serverTimestamp() } : {}),
     };
 
     try {
       if (isEdit) {
         await updateDocument('articles', id, data);
-        showToast('Article updated.');
+        showToast(isPublishing ? 'Article published.' : 'Article saved.');
+        // Refresh local form so publishedAt shows as set
+        setForm(f => ({ ...f, ...data, status: data.status }));
       } else {
         await addDocument('articles', data);
-        showToast('Article created.');
+        showToast(isPublishing ? 'Article published.' : 'Article created.');
         setTimeout(() => navigate('/admin/articles'), 1000);
       }
     } catch (err) {
+      console.error(err);
       showToast('Failed to save article.', 'error');
     } finally {
       setSaving(false);
@@ -183,7 +189,20 @@ export default function AdminArticleEditor() {
           )}
           {form.status === 'published' && (
             <button
-              onClick={() => { handleChange('status', 'draft'); handleSave(false); }}
+              onClick={async () => {
+                handleChange('status', 'draft');
+                // Give state a tick to update before saving
+                setSaving(true);
+                try {
+                  await updateDocument('articles', id, { status: 'draft' });
+                  setForm(f => ({ ...f, status: 'draft' }));
+                  showToast('Article unpublished.');
+                } catch {
+                  showToast('Failed to unpublish.', 'error');
+                } finally {
+                  setSaving(false);
+                }
+              }}
               disabled={saving}
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-gray-100 text-gray-700 text-sm font-semibold rounded-full hover:bg-gray-200 transition-colors disabled:opacity-60"
             >
