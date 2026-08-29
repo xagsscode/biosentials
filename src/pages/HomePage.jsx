@@ -3,30 +3,17 @@ import { Link } from 'react-router-dom';
 import { motion, useInView } from 'framer-motion';
 import {
   ArrowRight, Microscope, FlaskConical, Leaf, TrendingUp, Globe,
-  Sprout, Beaker, Factory, BookOpen, Building2, Layers, Users,
+  Sprout, Beaker, Factory, Building2, Layers, Users,
   GraduationCap, UserCheck, ShieldCheck, Target,
 } from 'lucide-react';
 import CTASection from '../components/CTASection';
 import logo from '../assets/logo2.png';
-
-/* ─── Pillar card images (Unsplash free-to-use) ─────────────────────────── */
-const PILLAR_IMAGES = {
-  research:
-    'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&q=80',
-  technology:
-    'https://images.unsplash.com/photo-1581093458791-9d42e3c2fd45?w=800&q=80',
-  product:
-    'https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=800&q=80',
-  commercialisation:
-    'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&q=80',
-};
+import imgResearch from '../assets/research.jpeg';
+import imgTechnology from '../assets/tech.jpeg';
+import imgProduct from '../assets/productdev.jpeg';
+import imgCommercialisation from '../assets/commercial.jpeg';
 
 /* ─── Counter hook ───────────────────────────────────────────────────────── */
-function useCountUp(target, inView, duration = 1800) {
-  const [count, setCount] = useRef(0).__proto__ ? [0, () => {}] : [0, () => {}];
-  // simple CSS-animation approach – we'll use Framer animate value
-  return inView ? target : 0;
-}
 
 /* ══════════════════════════════════════════════════════════════════════════
    1. HERO
@@ -39,7 +26,7 @@ function HeroSection() {
       icon: Microscope,
       title: 'RESEARCH',
       desc: 'Generating scientific knowledge to address real-world challenges.',
-      img: PILLAR_IMAGES.research,
+      img: imgResearch,
     },
     {
       id: 'technology',
@@ -47,7 +34,7 @@ function HeroSection() {
       icon: FlaskConical,
       title: 'TECHNOLOGY',
       desc: 'Transforming ideas into innovative technologies and practical tools.',
-      img: PILLAR_IMAGES.technology,
+      img: imgTechnology,
     },
     {
       id: 'product',
@@ -55,7 +42,7 @@ function HeroSection() {
       icon: Sprout,
       title: 'PRODUCT DEVELOPMENT',
       desc: 'Designing and refining solutions that create impact and drive value.',
-      img: PILLAR_IMAGES.product,
+      img: imgProduct,
     },
     {
       id: 'commercialisation',
@@ -63,7 +50,7 @@ function HeroSection() {
       icon: TrendingUp,
       title: 'COMMERCIALISATION',
       desc: 'Bringing innovations to market and scaling impact across communities.',
-      img: PILLAR_IMAGES.commercialisation,
+      img: imgCommercialisation,
     },
   ];
 
