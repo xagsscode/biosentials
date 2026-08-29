@@ -1,19 +1,262 @@
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import {
-  ArrowRight, Microscope, Leaf, FlaskConical, Globe, TrendingUp,
-  ShieldCheck, Users, Sprout, Beaker, Factory, BookOpen, GraduationCap, UserCheck,
+  ArrowRight, Microscope, FlaskConical, Leaf, TrendingUp, Globe,
+  Sprout, Beaker, Factory, BookOpen, Building2, Layers, Users,
+  GraduationCap, UserCheck, ShieldCheck, Target,
 } from 'lucide-react';
 import CTASection from '../components/CTASection';
 import logo from '../assets/logo2.png';
 
-const pillars = [
-  { icon: Microscope, label: 'Research', color: '#1a5c38' },
-  { icon: FlaskConical, label: 'Technology', color: '#1a5c38' },
-  { icon: TrendingUp, label: 'Product Development', color: '#c9860a' },
-  { icon: Globe, label: 'Commercialisation', color: '#c9860a' },
-];
+/* ─── Pillar card images (Unsplash free-to-use) ─────────────────────────── */
+const PILLAR_IMAGES = {
+  research:
+    'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&q=80',
+  technology:
+    'https://images.unsplash.com/photo-1581093458791-9d42e3c2fd45?w=800&q=80',
+  product:
+    'https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=800&q=80',
+  commercialisation:
+    'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&q=80',
+};
 
+/* ─── Counter hook ───────────────────────────────────────────────────────── */
+function useCountUp(target, inView, duration = 1800) {
+  const [count, setCount] = useRef(0).__proto__ ? [0, () => {}] : [0, () => {}];
+  // simple CSS-animation approach – we'll use Framer animate value
+  return inView ? target : 0;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   1. HERO
+══════════════════════════════════════════════════════════════════════════ */
+function HeroSection() {
+  const pillars = [
+    {
+      id: 'research',
+      num: '01',
+      icon: Microscope,
+      title: 'RESEARCH',
+      desc: 'Generating scientific knowledge to address real-world challenges.',
+      img: PILLAR_IMAGES.research,
+    },
+    {
+      id: 'technology',
+      num: '02',
+      icon: FlaskConical,
+      title: 'TECHNOLOGY',
+      desc: 'Transforming ideas into innovative technologies and practical tools.',
+      img: PILLAR_IMAGES.technology,
+    },
+    {
+      id: 'product',
+      num: '03',
+      icon: Sprout,
+      title: 'PRODUCT DEVELOPMENT',
+      desc: 'Designing and refining solutions that create impact and drive value.',
+      img: PILLAR_IMAGES.product,
+    },
+    {
+      id: 'commercialisation',
+      num: '04',
+      icon: TrendingUp,
+      title: 'COMMERCIALISATION',
+      desc: 'Bringing innovations to market and scaling impact across communities.',
+      img: PILLAR_IMAGES.commercialisation,
+    },
+  ];
+
+  return (
+    <section
+      className="relative min-h-screen pt-20 pb-0 overflow-hidden"
+      style={{ background: 'linear-gradient(160deg,#072918 0%,#0c3d20 40%,#0f4a28 70%,#0d3d22 100%)' }}
+    >
+      {/* Dot texture */}
+      <div
+        className="absolute inset-0 opacity-[0.06] pointer-events-none"
+        style={{
+          backgroundImage: 'radial-gradient(circle,#fff 1px,transparent 1px)',
+          backgroundSize: '28px 28px',
+        }}
+      />
+      {/* Soft organic blobs */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-[#1a5c38]/20 blur-3xl -translate-y-1/3 translate-x-1/4 pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-[#c9860a]/10 blur-3xl translate-y-1/3 -translate-x-1/4 pointer-events-none" />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-0">
+        {/* ── Headline ── */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: 'easeOut' }}
+          className="text-center mb-12"
+        >
+          {/* Logo */}
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.5 }}
+            className="flex justify-center mb-8"
+          >
+            <img
+              src={logo}
+              alt="Biosentials Global Services Ltd"
+              className="h-14 sm:h-18 w-auto object-contain brightness-0 invert"
+              style={{ height: '4rem' }}
+            />
+          </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3, duration: 0.6 }}
+            className="text-green-300 text-sm sm:text-base font-semibold tracking-[0.25em] uppercase mb-3"
+          >
+            From Scientific Knowledge
+          </motion.p>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.7 }}
+            className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white leading-tight mb-4"
+          >
+            To Useful,{' '}
+            <span className="text-[#c9860a]">Scalable</span>{' '}
+            Solutions.
+          </motion.h1>
+
+          {/* Green underline accent */}
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ delay: 0.8, duration: 0.6, ease: 'easeOut' }}
+            className="w-16 h-1 bg-[#c9860a] mx-auto rounded-full mb-6 origin-left"
+          />
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.6, duration: 0.6 }}
+            className="text-green-200 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed"
+          >
+            Biosentials translates bioscience, biotechnology and applied technology into practical
+            products, services and enterprise solutions for agriculture, food, nutrition and sustainable development.
+          </motion.p>
+        </motion.div>
+
+        {/* ── Four Pillar Cards ── */}
+        <div className="grid sm:grid-cols-2 gap-5 pb-0">
+          {pillars.map((p, i) => (
+            <motion.div
+              key={p.id}
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 + i * 0.12, duration: 0.6, ease: 'easeOut' }}
+              className="group relative bg-white rounded-2xl overflow-hidden shadow-xl border border-white/10 cursor-default"
+              whileHover={{ y: -6, transition: { duration: 0.25 } }}
+            >
+              {/* Image */}
+              <div className="relative h-48 sm:h-52 overflow-hidden">
+                <img
+                  src={p.img}
+                  alt={p.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  loading="lazy"
+                />
+                {/* Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+                {/* Number badge */}
+                <span className="absolute top-3 left-3 text-xs font-bold text-white/70 bg-black/30 px-2 py-1 rounded-full backdrop-blur-sm">
+                  {p.num}
+                </span>
+              </div>
+
+              {/* Floating icon — overlaps image/text boundary */}
+              <div className="relative -mt-6 ml-5 z-10">
+                <div className="w-12 h-12 bg-[#0f3d24] border-4 border-white rounded-full flex items-center justify-center shadow-lg">
+                  <p.icon size={20} className="text-[#c9860a]" />
+                </div>
+              </div>
+
+              {/* Text */}
+              <div className="px-5 pb-6 pt-2">
+                <h3 className="font-display text-base font-extrabold text-[#0a2c18] tracking-wide uppercase mb-1">
+                  {p.title}
+                </h3>
+                <div className="w-8 h-0.5 bg-[#c9860a] rounded mb-3" />
+                <p className="text-gray-600 text-sm leading-relaxed">{p.desc}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── Metrics bar ── */}
+      <MetricsBar />
+    </section>
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2. METRICS BAR
+══════════════════════════════════════════════════════════════════════════ */
+function MetricsBar() {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true });
+
+  const metrics = [
+    { icon: Leaf, value: '8+', label: 'Solution Areas' },
+    { icon: Building2, value: '3', label: 'Flagship Platforms' },
+    { icon: Users, value: '20K+', label: 'Farmers Targeted*' },
+    { icon: GraduationCap, value: '1,500+', label: 'Youth for Training*' },
+  ];
+
+  return (
+    <div
+      ref={ref}
+      className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-10"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={inView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.6 }}
+        className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-6 py-6"
+      >
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+          {metrics.map((m, i) => (
+            <motion.div
+              key={m.label}
+              initial={{ opacity: 0, y: 15 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: 0.1 * i, duration: 0.5 }}
+              className="flex flex-col items-center gap-2"
+            >
+              <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
+                <m.icon size={20} className="text-[#c9860a]" />
+              </div>
+              <p className="text-[#c9860a] font-display font-extrabold text-3xl leading-none">
+                {m.value}
+              </p>
+              <p className="text-green-200 text-xs leading-tight">{m.label}</p>
+            </motion.div>
+          ))}
+        </div>
+        <p className="text-center text-green-400 text-[11px] mt-5 opacity-80">
+          * GreenPulse Concept Targets — Not current achievements
+        </p>
+      </motion.div>
+
+      {/* Push section down so it breathes */}
+      <div className="pb-16" />
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   3. WHO WE ARE
+══════════════════════════════════════════════════════════════════════════ */
 const whyPoints = [
   { icon: Microscope, text: 'Science and technology at the core of our work' },
   { icon: Sprout, text: 'Solutions designed around real production and market needs' },
@@ -21,250 +264,21 @@ const whyPoints = [
   { icon: Globe, text: 'Partnership-oriented and built for scale' },
 ];
 
-const solutionCards = [
-  {
-    icon: Leaf,
-    title: 'Plant Biotechnology',
-    desc: 'Tissue culture, clean planting materials, micropropagation and commercial propagation for date palm, cactus and other priority crops.',
-    to: '/solutions',
-  },
-  {
-    icon: Beaker,
-    title: 'Biological Inputs',
-    desc: 'Biofertilizers, microbial inoculants, biostimulants and soil-health solutions for sustainable production systems.',
-    to: '/solutions',
-  },
-  {
-    icon: Sprout,
-    title: 'Climate-Smart Agriculture',
-    desc: 'Edible and forage cactus, silage, pellets, feed blocks, crop-residue upgrading and biomass valorisation.',
-    to: '/solutions',
-  },
-  {
-    icon: Factory,
-    title: 'Biofactory Systems',
-    desc: 'Integrated biological production models linking clean plant factory, bioprocessing and biomass-to-value streams.',
-    to: '/biofactory',
-  },
-  {
-    icon: TrendingUp,
-    title: 'Technology Commercialisation',
-    desc: 'Technology assessment, validation, partnership development, licensing and commercialisation pathways.',
-    to: '/technology',
-  },
-  {
-    icon: BookOpen,
-    title: 'Programme Development',
-    desc: 'Designing and implementing complete agrifood biotechnology programmes from concept to field delivery.',
-    to: '/projects',
-  },
-];
-
-const stats = [
-  { value: '8+', label: 'Solution Areas' },
-  { value: '3', label: 'Flagship Platforms' },
-  { value: '20k+', label: 'Farmers Targeted' },
-  { value: '1,500+', label: 'Youth for Training' },
-];
-
-function HeroSection() {
-  return (
-    <section
-      className="relative min-h-screen flex items-center overflow-hidden pt-20"
-      style={{
-        background: 'linear-gradient(135deg, #0a2c1a 0%, #0f3d24 40%, #1a5c38 80%, #2d7a4f 100%)',
-      }}
-    >
-      {/* Background decorations */}
-      <div className="absolute inset-0">
-        <div
-          className="absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage: 'radial-gradient(circle, #ffffff 1px, transparent 1px)',
-            backgroundSize: '36px 36px',
-          }}
-        />
-        <div className="absolute top-1/4 right-0 w-[600px] h-[600px] rounded-full bg-white/5 translate-x-1/2" />
-        <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] rounded-full bg-[#c9860a]/10 translate-y-1/3" />
-        <div className="absolute top-0 left-0 w-[300px] h-[300px] rounded-full bg-[#c9860a]/5 -translate-x-1/2 -translate-y-1/2" />
-      </div>
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left content */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
-          >
-            {/* Official logo */}
-            <motion.div
-              initial={{ opacity: 0, y: -15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="mb-6"
-            >
-              <img
-                src={logo}
-                alt="Biosentials Global Services Ltd"
-                className="h-16 sm:h-20 w-auto object-contain brightness-0 invert"
-              />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="inline-flex items-center gap-2 bg-white/10 text-green-100 text-xs font-semibold px-4 py-2 rounded-full mb-6 tracking-wider"
-            >
-              <span className="w-2 h-2 rounded-full bg-[#c9860a] animate-pulse" />
-              CAC Reg. No. 1303133 · Nigeria
-            </motion.div>
-
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">
-              Solutions in
-              <span className="text-[#c9860a] block">Science &</span>
-              Technology.
-            </h1>
-
-            <p className="text-green-100 text-lg leading-relaxed mb-8 max-w-xl">
-              We translate bioscience, biotechnology and applied technology into practical products,
-              services and enterprise solutions for agriculture, food, nutrition and sustainable development.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link
-                to="/solutions"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#c9860a] text-white font-semibold rounded-full hover:bg-[#b5780a] transition-all hover:shadow-lg text-base"
-              >
-                Explore Our Solutions
-                <ArrowRight size={18} />
-              </Link>
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white/15 text-white font-semibold rounded-full hover:bg-white/25 transition-all text-base backdrop-blur-sm"
-              >
-                Partner With Us
-              </Link>
-            </div>
-          </motion.div>
-
-          {/* Right visual card */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="hidden lg:block"
-          >
-            <div className="bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/20">
-              <p className="text-green-100 text-sm font-medium mb-6 uppercase tracking-wider">
-                From scientific knowledge to useful, scalable solutions
-              </p>
-              <div className="grid grid-cols-2 gap-4">
-                {pillars.map((p, i) => (
-                  <motion.div
-                    key={p.label}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5 + i * 0.1 }}
-                    className="bg-white/10 rounded-2xl p-4 text-center border border-white/10 hover:bg-white/15 transition-colors"
-                  >
-                    <p.icon size={28} className="mx-auto mb-2 text-[#c9860a]" />
-                    <p className="text-white font-medium text-sm">{p.label}</p>
-                  </motion.div>
-                ))}
-              </div>
-              <div className="mt-6 pt-6 border-t border-white/20 grid grid-cols-4 gap-3 text-center">
-                {stats.map((s) => (
-                  <div key={s.label}>
-                    <p className="text-[#c9860a] font-bold text-xl font-display">{s.value}</p>
-                    <p className="text-green-200 text-[10px] leading-tight mt-1">{s.label}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2"
-      >
-        <p className="text-green-300 text-xs font-medium tracking-widest uppercase">Scroll</p>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5 }}
-          className="w-5 h-8 border-2 border-white/40 rounded-full flex items-start justify-center pt-1.5"
-        >
-          <div className="w-1 h-2 bg-white/60 rounded-full" />
-        </motion.div>
-      </motion.div>
-    </section>
-  );
-}
-
-function SupportStatement() {
-  return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-14"
-        >
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-[#0f3d24] mb-3">
-            From scientific knowledge to useful, scalable solutions.
-          </h2>
-          <div className="w-16 h-1 bg-[#c9860a] mx-auto" />
-        </motion.div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          {pillars.map((p, i) => (
-            <motion.div
-              key={p.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.5 }}
-              className="text-center group"
-            >
-              <div className="w-16 h-16 bg-[#e8f5ee] rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-[#1a5c38] transition-colors">
-                <p.icon size={28} className="text-[#1a5c38] group-hover:text-white transition-colors" />
-              </div>
-              <p className="font-semibold text-[#0f3d24] text-base">{p.label}</p>
-              {i < pillars.length - 1 && (
-                <div className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 items-center">
-                  <ArrowRight size={16} className="text-[#c9860a]" />
-                </div>
-              )}
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function WhoWeAre() {
   return (
-    <section className="py-20 bg-[#f8f6f0]">
+    <section className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-14 items-center">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <span className="inline-block px-4 py-1.5 bg-[#1a5c38]/10 text-[#1a5c38] text-xs font-semibold rounded-full tracking-wider uppercase mb-5">
+            <span className="inline-block px-4 py-1.5 bg-[#1a5c38]/10 text-[#1a5c38] text-xs font-bold rounded-full tracking-widest uppercase mb-5">
               Who We Are
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-[#0f3d24] mb-6 leading-tight">
+            <h2 className="font-display text-3xl md:text-4xl font-extrabold text-[#072918] mb-6 leading-tight">
               A science-led African company connecting research, technology and enterprise.
             </h2>
             <p className="text-gray-600 leading-relaxed mb-4">
@@ -277,10 +291,9 @@ function WhoWeAre() {
             </p>
             <Link
               to="/about"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#1a5c38] text-white font-semibold rounded-full hover:bg-[#0f3d24] transition-colors"
+              className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#0f3d24] text-white font-semibold rounded-full hover:bg-[#072918] transition-colors"
             >
-              Learn More About Biosentials
-              <ArrowRight size={16} />
+              Learn More About Biosentials <ArrowRight size={16} />
             </Link>
           </motion.div>
 
@@ -298,12 +311,12 @@ function WhoWeAre() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="flex gap-4 items-start p-4 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
+                className="flex gap-4 items-start p-5 bg-[#f4f8f5] rounded-2xl border border-[#e0ede6] hover:shadow-md transition-shadow"
               >
-                <div className="w-10 h-10 bg-[#e8f5ee] rounded-xl flex items-center justify-center flex-shrink-0">
-                  <pt.icon size={20} className="text-[#1a5c38]" />
+                <div className="w-10 h-10 bg-[#0f3d24] rounded-xl flex items-center justify-center flex-shrink-0">
+                  <pt.icon size={18} className="text-[#c9860a]" />
                 </div>
-                <p className="text-gray-700 font-medium leading-relaxed">{pt.text}</p>
+                <p className="text-[#0f3d24] font-medium leading-relaxed">{pt.text}</p>
               </motion.div>
             ))}
           </motion.div>
@@ -313,241 +326,86 @@ function WhoWeAre() {
   );
 }
 
-function OurSolutions() {
+/* ══════════════════════════════════════════════════════════════════════════
+   4. TRAINING & HUMAN CAPITAL
+══════════════════════════════════════════════════════════════════════════ */
+const trainingAreas = [
+  { icon: FlaskConical, label: 'Biotechnology & Scientific Training' },
+  { icon: Sprout, label: 'Agrifood & Production Skills' },
+  { icon: TrendingUp, label: 'Technology & Innovation' },
+  { icon: Target, label: 'Technology Commercialisation' },
+  { icon: Beaker, label: 'Entrepreneurship & Enterprise' },
+  { icon: Users, label: 'Youth & Workforce Development' },
+  { icon: Building2, label: 'Institutional Capacity Building' },
+];
+
+function TrainingSection() {
   return (
-    <section className="py-20 bg-white">
+    <section className="py-24 bg-[#f4f8f5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-14"
-        >
-          <span className="inline-block px-4 py-1.5 bg-[#1a5c38]/10 text-[#1a5c38] text-xs font-semibold rounded-full tracking-wider uppercase mb-4">
-            Our Solutions
-          </span>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-[#0f3d24] mb-4">
-            Science applied to real-world challenges.
-          </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            We combine scientific expertise, technology development and commercial thinking to create
-            solutions that move from laboratory and pilot environments into practical use.
-          </p>
-        </motion.div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {solutionCards.map((card, i) => (
-            <motion.div
-              key={card.title}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08, duration: 0.5 }}
-            >
-              <Link
-                to={card.to}
-                className="group block h-full p-6 bg-[#f8f6f0] rounded-2xl border border-gray-100 hover:shadow-lg hover:border-[#1a5c38]/20 transition-all"
-              >
-                <div className="w-12 h-12 bg-[#e8f5ee] rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#1a5c38] transition-colors">
-                  <card.icon size={22} className="text-[#1a5c38] group-hover:text-white transition-colors" />
-                </div>
-                <h3 className="font-semibold text-[#0f3d24] text-lg mb-2">{card.title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{card.desc}</p>
-                <div className="mt-4 flex items-center gap-1 text-[#1a5c38] text-sm font-semibold">
-                  Learn more <ArrowRight size={14} />
-                </div>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
-
-        <div className="text-center mt-10">
-          <Link
-            to="/solutions"
-            className="inline-flex items-center gap-2 px-7 py-3 border-2 border-[#1a5c38] text-[#1a5c38] font-semibold rounded-full hover:bg-[#1a5c38] hover:text-white transition-all"
-          >
-            View All Solutions
-            <ArrowRight size={16} />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function BiofactoryHighlight() {
-  return (
-    <section
-      className="py-20 relative overflow-hidden"
-      style={{ background: 'linear-gradient(135deg, #0f3d24 0%, #1a5c38 100%)' }}
-    >
-      <div
-        className="absolute inset-0 opacity-10"
-        style={{
-          backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)',
-          backgroundSize: '32px 32px',
-        }}
-      />
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-white"
-          >
-            <span className="inline-block px-4 py-1.5 bg-white/15 text-green-100 text-xs font-semibold rounded-full tracking-wider uppercase mb-5">
-              Flagship Platform
-            </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-5 leading-tight">
-              The Biosentials Biofactory
-            </h2>
-            <p className="text-green-200 leading-relaxed mb-6">
-              An integrated model for translating biological resources and technologies into products,
-              services and enterprise opportunities — combining clean plant production, bioprocessing,
-              and biomass valorisation.
-            </p>
-            <Link
-              to="/biofactory"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#c9860a] text-white font-semibold rounded-full hover:bg-[#b5780a] transition-colors"
-            >
-              Explore the Biofactory
-              <ArrowRight size={16} />
-            </Link>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="grid gap-4"
-          >
-            {[
-              { icon: Leaf, title: 'Clean Plant Factory', desc: 'Tissue culture, hardening and propagation of high-quality planting materials.' },
-              { icon: FlaskConical, title: 'Bioprocessing & Biological Inputs', desc: 'Microbial technologies and biological input development for productive ecosystems.' },
-              { icon: Factory, title: 'Biomass-to-Value', desc: 'Converting agricultural biomass and residues into feed, food, inputs and value products.' },
-            ].map((item, i) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="flex gap-4 p-4 bg-white/10 rounded-xl border border-white/20 backdrop-blur-sm"
-              >
-                <div className="w-10 h-10 bg-[#c9860a]/20 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <item.icon size={20} className="text-[#c9860a]" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-white text-sm mb-1">{item.title}</h4>
-                  <p className="text-green-200 text-sm leading-relaxed">{item.desc}</p>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function FARACredibility() {
-  return (
-    <section className="py-16 bg-[#f8f6f0]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="bg-white rounded-2xl p-8 md:p-10 border border-gray-100 shadow-sm"
-        >
-          <div className="flex flex-col md:flex-row gap-8 items-start md:items-center">
-            <div className="flex-shrink-0">
-              <div className="w-16 h-16 bg-[#e8f5ee] rounded-2xl flex items-center justify-center">
-                <ShieldCheck size={28} className="text-[#1a5c38]" />
-              </div>
-            </div>
-            <div>
-              <span className="text-[#c9860a] text-xs font-semibold uppercase tracking-wider mb-2 block">
-                Recent Experience
-              </span>
-              <h3 className="font-display text-2xl font-bold text-[#0f3d24] mb-2">
-                FARA AASW9 — Local Financial Platform
-              </h3>
-              <p className="text-gray-600 leading-relaxed">
-                Biosentials recently served as a local financial platform supporting the Forum for Agricultural
-                Research in Africa (FARA) during the 9th Africa Agriculture Science Week and 10th FARA General
-                Assembly in Nigeria — demonstrating our capacity for institutional financial administration
-                and local operational support.
-              </p>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
-function TrainingCTA() {
-  return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-10 items-center">
+        <div className="grid lg:grid-cols-2 gap-14 items-center">
+          {/* Text */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <span className="inline-block px-4 py-1.5 bg-[#1a5c38]/10 text-[#1a5c38] text-xs font-semibold rounded-full tracking-wider uppercase mb-5">
-              Training & Human Capital Development
+            <span className="inline-block px-4 py-1.5 bg-[#0f3d24]/10 text-[#0f3d24] text-xs font-bold rounded-full tracking-widest uppercase mb-5">
+              Human Capital Development
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-[#0f3d24] mb-5 leading-tight">
-              Building skills for a science-led future.
+            <h2 className="font-display text-3xl md:text-4xl font-extrabold text-[#072918] mb-2 leading-tight">
+              Building the People
+            </h2>
+            <h2 className="font-display text-3xl md:text-4xl font-extrabold text-[#1a5c38] mb-6 leading-tight">
+              Behind Innovation.
             </h2>
             <p className="text-gray-600 leading-relaxed mb-8">
-              From biotechnology and agrifood innovation to enterprise development and technology
-              deployment, Biosentials designs practical learning programmes that strengthen technical
-              skills, institutional capacity and pathways to employment.
+              Biosentials designs and delivers practical training and human capital development programmes
+              that equip researchers, technicians, farmers, entrepreneurs, young professionals and
+              institutions with the knowledge and practical skills required to adopt, develop and scale
+              science- and technology-driven solutions.
             </p>
-            <Link
-              to="/training-human-capital"
-              className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#1a5c38] text-white font-semibold rounded-full hover:bg-[#0f3d24] transition-colors"
-            >
-              Explore Our Training Programmes
-              <ArrowRight size={16} />
-            </Link>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link
+                to="/training-human-capital"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#0f3d24] text-white font-semibold rounded-full hover:bg-[#072918] transition-colors"
+              >
+                Explore Training <ArrowRight size={16} />
+              </Link>
+              <Link
+                to="/join-our-experts"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 border-2 border-[#0f3d24] text-[#0f3d24] font-semibold rounded-full hover:bg-[#0f3d24] hover:text-white transition-all"
+              >
+                Join Our Experts
+              </Link>
+            </div>
           </motion.div>
 
+          {/* Training area chips */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="grid sm:grid-cols-2 gap-4"
           >
-            {[
-              { icon: FlaskConical, label: 'Biotechnology & Scientific Training' },
-              { icon: Sprout, label: 'Agrifood & Production Skills' },
-              { icon: TrendingUp, label: 'Technology Commercialisation' },
-              { icon: Users, label: 'Youth & Workforce Development' },
-              { icon: GraduationCap, label: 'Entrepreneurship & Enterprise' },
-              { icon: Globe, label: 'Institutional Capacity Building' },
-            ].map((item, i) => (
-              <motion.div
-                key={item.label}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                className="flex items-center gap-3 p-4 bg-[#f8f6f0] rounded-xl border border-gray-100"
-              >
-                <div className="w-9 h-9 bg-[#e8f5ee] rounded-lg flex items-center justify-center flex-shrink-0">
-                  <item.icon size={18} className="text-[#1a5c38]" />
-                </div>
-                <p className="text-gray-700 text-sm font-medium leading-tight">{item.label}</p>
-              </motion.div>
-            ))}
+            <div className="grid grid-cols-1 gap-3">
+              {trainingAreas.map((area, i) => (
+                <motion.div
+                  key={area.label}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.07 }}
+                  className="flex items-center gap-4 p-4 bg-white rounded-xl border border-[#e0ede6] shadow-sm hover:shadow-md hover:border-[#1a5c38]/30 transition-all"
+                >
+                  <div className="w-9 h-9 bg-[#e8f5ee] rounded-lg flex items-center justify-center flex-shrink-0">
+                    <area.icon size={17} className="text-[#1a5c38]" />
+                  </div>
+                  <p className="text-[#0f3d24] font-semibold text-sm">{area.label}</p>
+                </motion.div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </div>
@@ -555,33 +413,381 @@ function TrainingCTA() {
   );
 }
 
-function ExpertNetworkCTA() {
+/* ══════════════════════════════════════════════════════════════════════════
+   5. FROM SCIENCE TO IMPACT — PROCESS
+══════════════════════════════════════════════════════════════════════════ */
+const processSteps = [
+  { num: '01', icon: Microscope, label: 'Research', desc: 'Scientific knowledge generation' },
+  { num: '02', icon: FlaskConical, label: 'Technology', desc: 'Innovation & tool development' },
+  { num: '03', icon: Sprout, label: 'Product Dev.', desc: 'Refining solutions for impact' },
+  { num: '04', icon: TrendingUp, label: 'Commercialisation', desc: 'Market entry & scaling' },
+  { num: '05', icon: Globe, label: 'Impact', desc: 'Communities & ecosystems' },
+];
+
+function ProcessSection() {
   return (
     <section
-      className="py-20 relative overflow-hidden"
-      style={{ background: 'linear-gradient(135deg, #0a2c1a 0%, #0f3d24 60%, #1a5c38 100%)' }}
+      className="py-24 relative overflow-hidden"
+      style={{ background: 'linear-gradient(160deg,#072918 0%,#0f3d24 60%,#1a5c38 100%)' }}
     >
       <div
-        className="absolute inset-0 opacity-[0.06]"
+        className="absolute inset-0 opacity-[0.05] pointer-events-none"
         style={{
-          backgroundImage: 'radial-gradient(circle, #ffffff 1px, transparent 1px)',
-          backgroundSize: '36px 36px',
+          backgroundImage: 'radial-gradient(circle,#fff 1px,transparent 1px)',
+          backgroundSize: '28px 28px',
         }}
       />
-      <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-[#c9860a]/10 -translate-y-1/2 translate-x-1/3" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-14"
+        >
+          <span className="inline-block px-4 py-1.5 bg-white/10 text-green-200 text-xs font-bold rounded-full tracking-widest uppercase mb-4">
+            Our Approach
+          </span>
+          <h2 className="font-display text-3xl md:text-4xl font-extrabold text-white">
+            From Science to Impact
+          </h2>
+        </motion.div>
+
+        {/* Desktop: horizontal row */}
+        <div className="hidden md:flex items-center justify-between gap-2">
+          {processSteps.map((step, i) => (
+            <>
+              <motion.div
+                key={step.num}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="flex-1 bg-white/10 border border-white/20 rounded-2xl p-5 text-center hover:bg-white/15 transition-colors"
+              >
+                <div className="w-12 h-12 bg-[#c9860a]/20 rounded-xl flex items-center justify-center mx-auto mb-3">
+                  <step.icon size={22} className="text-[#c9860a]" />
+                </div>
+                <p className="text-green-400 text-xs font-bold mb-1">{step.num}</p>
+                <p className="text-white font-bold text-sm mb-1">{step.label}</p>
+                <p className="text-green-300 text-xs leading-tight">{step.desc}</p>
+              </motion.div>
+              {i < processSteps.length - 1 && (
+                <ArrowRight size={16} className="text-[#c9860a] flex-shrink-0 opacity-60" />
+              )}
+            </>
+          ))}
+        </div>
+
+        {/* Mobile: vertical */}
+        <div className="md:hidden space-y-3">
+          {processSteps.map((step, i) => (
+            <motion.div
+              key={step.num}
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.08 }}
+              className="flex items-center gap-4 bg-white/10 border border-white/20 rounded-xl p-4"
+            >
+              <div className="w-10 h-10 bg-[#c9860a]/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                <step.icon size={18} className="text-[#c9860a]" />
+              </div>
+              <div>
+                <p className="text-green-400 text-[10px] font-bold">{step.num}</p>
+                <p className="text-white font-bold text-sm">{step.label}</p>
+                <p className="text-green-300 text-xs">{step.desc}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   6. BIOFACTORY
+══════════════════════════════════════════════════════════════════════════ */
+const biofactoryModules = [
+  {
+    icon: Leaf,
+    num: '01',
+    title: 'Clean Plant Factory',
+    desc: 'Tissue culture, nursery hardening and propagation of high-quality planting materials.',
+  },
+  {
+    icon: FlaskConical,
+    num: '02',
+    title: 'Bioprocessing & Biological Inputs',
+    desc: 'Microbial technologies, bioprocessing and biological input development.',
+  },
+  {
+    icon: Factory,
+    num: '03',
+    title: 'Biomass-to-Value',
+    desc: 'Conversion of agricultural biomass and residues into feed, food, inputs and higher-value products.',
+  },
+];
+
+function BiofactorySection() {
+  return (
+    <section className="py-24 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-14"
+        >
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+            <div>
+              <span className="inline-block px-4 py-1.5 bg-[#1a5c38]/10 text-[#1a5c38] text-xs font-bold rounded-full tracking-widest uppercase mb-4">
+                Flagship Platform
+              </span>
+              <h2 className="font-display text-3xl md:text-4xl font-extrabold text-[#072918] leading-tight">
+                The Biosentials Biofactory
+              </h2>
+              <p className="text-gray-600 mt-3 max-w-2xl leading-relaxed">
+                An integrated model for translating biological resources and technologies into products,
+                services and enterprise opportunities.
+              </p>
+            </div>
+            <Link
+              to="/biofactory"
+              className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#0f3d24] text-white font-semibold rounded-full hover:bg-[#072918] transition-colors flex-shrink-0"
+            >
+              Explore the Biofactory <ArrowRight size={16} />
+            </Link>
+          </div>
+        </motion.div>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {biofactoryModules.map((m, i) => (
+            <motion.div
+              key={m.title}
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="group relative p-7 bg-[#f4f8f5] rounded-2xl border border-[#e0ede6] hover:shadow-lg hover:border-[#1a5c38]/30 transition-all"
+            >
+              <div className="flex items-start gap-4 mb-4">
+                <div className="w-12 h-12 bg-[#0f3d24] rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-[#c9860a] transition-colors">
+                  <m.icon size={22} className="text-[#c9860a] group-hover:text-white transition-colors" />
+                </div>
+                <span className="text-[#c9860a] font-display font-bold text-2xl">{m.num}</span>
+              </div>
+              <h3 className="font-display font-bold text-[#072918] text-lg mb-2">{m.title}</h3>
+              <p className="text-gray-600 text-sm leading-relaxed">{m.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   7. SELECTED INITIATIVES
+══════════════════════════════════════════════════════════════════════════ */
+const initiatives = [
+  {
+    tag: 'GreenPulse Concept',
+    title: 'Sahel GreenPulse',
+    desc: 'An integrated agrifood bioeconomy concept linking clean planting materials, climate-smart feed systems, biological inputs, biomass valorisation and rural enterprise development.',
+    stats: [
+      { value: '20K+', label: 'Farmers — Concept Target' },
+      { value: '1,500+', label: 'Youth — Concept Target' },
+    ],
+    color: '#1a5c38',
+    to: '/projects',
+  },
+  {
+    tag: 'Flagship Platform',
+    title: 'Date Palm Platform',
+    desc: 'A specialised platform for the production, propagation and commercialisation of disease-free date palm planting materials through tissue culture and nursery development.',
+    color: '#c9860a',
+    to: '/projects',
+  },
+  {
+    tag: 'Technology',
+    title: 'Technology Development',
+    desc: 'Assessment, validation, product development, licensing and commercialisation pathways for agrifood biotechnology solutions across priority sectors.',
+    color: '#1a5c38',
+    to: '/technology',
+  },
+];
+
+function InitiativesSection() {
+  return (
+    <section className="py-24 bg-[#f4f8f5]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-14"
+        >
+          <span className="inline-block px-4 py-1.5 bg-[#0f3d24]/10 text-[#0f3d24] text-xs font-bold rounded-full tracking-widest uppercase mb-4">
+            Selected Initiatives
+          </span>
+          <h2 className="font-display text-3xl md:text-4xl font-extrabold text-[#072918]">
+            Building Solutions for Scale
+          </h2>
+        </motion.div>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {initiatives.map((init, i) => (
+            <motion.div
+              key={init.title}
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="bg-white rounded-2xl p-7 border border-[#e0ede6] shadow-sm hover:shadow-lg transition-all flex flex-col"
+            >
+              <span
+                className="inline-block text-xs font-bold px-3 py-1 rounded-full mb-4 self-start"
+                style={{ background: `${init.color}18`, color: init.color }}
+              >
+                {init.tag}
+              </span>
+              <h3 className="font-display font-bold text-[#072918] text-xl mb-3">{init.title}</h3>
+              <p className="text-gray-600 text-sm leading-relaxed flex-1 mb-5">{init.desc}</p>
+
+              {init.stats && (
+                <div className="grid grid-cols-2 gap-3 mb-5 p-4 bg-amber-50 rounded-xl border border-amber-100">
+                  {init.stats.map(s => (
+                    <div key={s.label} className="text-center">
+                      <p className="text-[#c9860a] font-display font-extrabold text-2xl">{s.value}</p>
+                      <p className="text-amber-700 text-[10px] leading-tight mt-0.5">{s.label}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <Link
+                to={init.to}
+                className="inline-flex items-center gap-1.5 text-[#1a5c38] text-sm font-bold hover:gap-2.5 transition-all"
+              >
+                Learn more <ArrowRight size={14} />
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   8. SOLUTIONS PREVIEW
+══════════════════════════════════════════════════════════════════════════ */
+const solutionCards = [
+  { icon: Leaf, title: 'Plant Biotechnology', desc: 'Tissue culture, clean planting materials and micropropagation for priority crops.', to: '/solutions' },
+  { icon: Beaker, title: 'Biological Inputs', desc: 'Biofertilizers, microbial inoculants, biostimulants and soil-health solutions.', to: '/solutions' },
+  { icon: Sprout, title: 'Climate-Smart Agriculture', desc: 'Edible cactus, silage, feed blocks and biomass valorisation for Sahel systems.', to: '/solutions' },
+  { icon: Target, title: 'Food & Nutrition', desc: 'Functional foods, fortified products and nutraceuticals from African crops.', to: '/solutions' },
+  { icon: TrendingUp, title: 'Technology Commercialisation', desc: 'Assessment, licensing and commercialisation pathways for biotechnology solutions.', to: '/solutions' },
+  { icon: Users, title: 'Training & Human Capital', desc: 'Practical learning programmes for researchers, farmers and institutions.', to: '/training-human-capital' },
+  { icon: Globe, title: 'Global South Partnerships', desc: 'Technology transfer, institutional linkages and investor connections.', to: '/solutions' },
+  { icon: Layers, title: 'Programme Development', desc: 'Complete agrifood programmes from concept through to field delivery.', to: '/solutions' },
+];
+
+function SolutionsPreview() {
+  return (
+    <section className="py-24 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14"
+        >
+          <div>
+            <span className="inline-block px-4 py-1.5 bg-[#1a5c38]/10 text-[#1a5c38] text-xs font-bold rounded-full tracking-widest uppercase mb-4">
+              Our Solutions
+            </span>
+            <h2 className="font-display text-3xl md:text-4xl font-extrabold text-[#072918] leading-tight">
+              Science applied to real-world challenges.
+            </h2>
+          </div>
+          <Link
+            to="/solutions"
+            className="inline-flex items-center gap-2 px-7 py-3.5 border-2 border-[#0f3d24] text-[#0f3d24] font-semibold rounded-full hover:bg-[#0f3d24] hover:text-white transition-all flex-shrink-0"
+          >
+            View All Solutions <ArrowRight size={16} />
+          </Link>
+        </motion.div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {solutionCards.map((card, i) => (
+            <motion.div
+              key={card.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: (i % 4) * 0.07 }}
+            >
+              <Link
+                to={card.to}
+                className="group block h-full p-6 bg-[#f4f8f5] rounded-2xl border border-[#e0ede6] hover:shadow-lg hover:border-[#1a5c38]/30 transition-all"
+              >
+                <div className="w-11 h-11 bg-[#0f3d24] rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#c9860a] transition-colors">
+                  <card.icon size={20} className="text-[#c9860a] group-hover:text-white transition-colors" />
+                </div>
+                <h3 className="font-bold text-[#072918] text-sm mb-2 leading-tight">{card.title}</h3>
+                <p className="text-gray-500 text-xs leading-relaxed">{card.desc}</p>
+                <div className="mt-3 flex items-center gap-1 text-[#1a5c38] text-xs font-bold group-hover:gap-2 transition-all">
+                  Learn more <ArrowRight size={12} />
+                </div>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   9. JOIN OUR EXPERTS
+══════════════════════════════════════════════════════════════════════════ */
+const expertCategories = [
+  'Biotechnology specialists', 'Plant scientists & agronomists',
+  'Food scientists & nutritionists', 'Environmental & soil scientists',
+  'Technology & commercialisation', 'Trainers & educators',
+  'Researchers & consultants', 'Programme managers',
+];
+
+function ExpertNetworkSection() {
+  return (
+    <section
+      className="py-24 relative overflow-hidden"
+      style={{ background: 'linear-gradient(160deg,#072918 0%,#0c3d20 50%,#1a5c38 100%)' }}
+    >
+      <div
+        className="absolute inset-0 opacity-[0.05] pointer-events-none"
+        style={{
+          backgroundImage: 'radial-gradient(circle,#fff 1px,transparent 1px)',
+          backgroundSize: '28px 28px',
+        }}
+      />
+      <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-[#c9860a]/10 blur-3xl -translate-y-1/4 translate-x-1/4 pointer-events-none" />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-2 gap-14 items-center">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-white"
           >
-            <span className="inline-block px-4 py-1.5 bg-white/15 text-green-100 text-xs font-semibold rounded-full tracking-wider uppercase mb-5">
+            <span className="inline-block px-4 py-1.5 bg-white/10 text-green-200 text-xs font-bold rounded-full tracking-widest uppercase mb-5">
               Join Our Expert Network
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-5 leading-tight">
-              Your expertise can help turn science into practical impact.
+            <h2 className="font-display text-3xl md:text-4xl font-extrabold mb-4 leading-tight">
+              Bring your expertise to science, technology and innovation.
             </h2>
             <p className="text-green-200 leading-relaxed mb-8">
               Biosentials welcomes researchers, technical specialists, consultants, trainers and
@@ -589,10 +795,9 @@ function ExpertNetworkCTA() {
             </p>
             <Link
               to="/join-our-experts"
-              className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#c9860a] text-white font-semibold rounded-full hover:bg-[#b5780a] transition-colors"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-[#c9860a] text-white font-bold rounded-full hover:bg-[#b5780a] transition-colors text-base"
             >
-              Join Our Experts
-              <ArrowRight size={16} />
+              Join Our Experts <ArrowRight size={18} />
             </Link>
           </motion.div>
 
@@ -600,24 +805,20 @@ function ExpertNetworkCTA() {
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
             className="grid sm:grid-cols-2 gap-3"
           >
-            {[
-              'Biotechnology specialists', 'Plant scientists & agronomists',
-              'Food scientists & nutritionists', 'Environmental & soil scientists',
-              'Technology & commercialisation', 'Trainers & educators',
-              'Researchers & consultants', 'Programme managers',
-            ].map((label, i) => (
+            {expertCategories.map((cat, i) => (
               <motion.div
-                key={label}
+                key={cat}
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.06 }}
-                className="flex items-center gap-2.5 p-3 bg-white/10 rounded-xl border border-white/15"
+                className="flex items-center gap-3 p-3.5 bg-white/10 rounded-xl border border-white/15 hover:bg-white/15 transition-colors"
               >
                 <UserCheck size={15} className="text-[#c9860a] flex-shrink-0" />
-                <p className="text-green-100 text-sm">{label}</p>
+                <p className="text-green-100 text-sm">{cat}</p>
               </motion.div>
             ))}
           </motion.div>
@@ -627,18 +828,56 @@ function ExpertNetworkCTA() {
   );
 }
 
+/* ══════════════════════════════════════════════════════════════════════════
+   10. PARTNERSHIP CTA
+══════════════════════════════════════════════════════════════════════════ */
+function PartnershipCTA() {
+  return (
+    <section className="py-24 bg-white">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <span className="inline-block px-4 py-1.5 bg-[#c9860a]/10 text-[#c9860a] text-xs font-bold rounded-full tracking-widest uppercase mb-6">
+            Let's Work Together
+          </span>
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-[#072918] mb-5 leading-tight">
+            Have a scientific, technological or commercial challenge?
+          </h2>
+          <p className="text-gray-600 text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
+            Tell us about it and our team will get back to you. Whether it's technology development,
+            partnerships, training or programme design — we'd love to hear from you.
+          </p>
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-2 px-10 py-4 bg-[#0f3d24] text-white font-bold rounded-full hover:bg-[#072918] transition-colors text-lg"
+          >
+            Contact Us <ArrowRight size={20} />
+          </Link>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PAGE ASSEMBLY
+══════════════════════════════════════════════════════════════════════════ */
 export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <SupportStatement />
       <WhoWeAre />
-      <OurSolutions />
-      <BiofactoryHighlight />
-      <TrainingCTA />
-      <FARACredibility />
-      <ExpertNetworkCTA />
-      <CTASection />
+      <TrainingSection />
+      <ProcessSection />
+      <BiofactorySection />
+      <InitiativesSection />
+      <SolutionsPreview />
+      <ExpertNetworkSection />
+      <PartnershipCTA />
     </>
   );
 }
