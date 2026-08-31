@@ -8,10 +8,10 @@ import {
 } from 'lucide-react';
 import CTASection from '../components/CTASection';
 import logo from '../assets/logo2.png';
-import imgResearch from '../assets/research.jpeg';
-import imgTechnology from '../assets/tech.jpeg';
-import imgProduct from '../assets/productdev.jpeg';
-import imgCommercialisation from '../assets/commercial.jpeg';
+import imgResearch from '../assets/research1.jpeg';
+import imgTechnology from '../assets/technology.jpg';
+import imgProduct from '../assets/peddev.webp';
+import imgCommercialisation from '../assets/commercial.jpg';
 
 /* ─── Counter hook ───────────────────────────────────────────────────────── */
 
