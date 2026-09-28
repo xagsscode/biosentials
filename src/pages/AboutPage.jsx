@@ -73,8 +73,8 @@ export default function AboutPage() {
                 {[
                   { label: 'Full Name', value: 'Biosentials Global Services Ltd' },
                   { label: 'CAC Registration', value: '1303133' },
-                  { label: 'Website', value: 'biosentials.ng' },
-                  { label: 'Email', value: 'biosentials@gmail.com' },
+                  { label: 'Website', value: 'biosentials.com.ng' },
+                  { label: 'Email', value: 'biosentials@biosentials.com.ng' },
                   { label: 'Address', value: COMPANY_ADDRESS },
                 ].map((item) => (
                   <div key={item.label} className="flex flex-col sm:flex-row sm:gap-4">

@@ -7,11 +7,11 @@ import { getSiteSettings, setDocument } from '../../firebase/firestore';
 const defaultSettings = {
   companyName: 'Biosentials Global Services Ltd',
   tagline: 'Solutions in Science & Technology',
-  email: 'biosentials@gmail.com',
+  email: 'biosentials@biosentials.com.ng',
   phone: '',
   address: COMPANY_ADDRESS,
   cacNumber: '1303133',
-  website: 'https://biosentials.ng',
+  website: 'https://biosentials.com.ng',
   seoTitle: 'Biosentials Global Services Ltd | Solutions in Science & Technology',
   seoDescription: 'Biosentials Global Services Ltd translates bioscience, biotechnology and applied technology into practical products, services and enterprise solutions for agriculture, food, nutrition and sustainable development.',
   footerText: 'Science-led agrifood biotechnology for a more productive, resilient and circular Africa.',
@@ -148,14 +148,14 @@ export default function AdminSettings() {
             {input('cacNumber', '1303133')}
           </Field>
           <Field label="Website URL">
-            {input('website', 'https://biosentials.ng', 'url')}
+            {input('website', 'https://biosentials.com.ng', 'url')}
           </Field>
         </Section>
 
         {/* Contact info */}
         <Section title="Contact Information">
           <Field label="Email Address">
-            {input('email', 'biosentials@gmail.com', 'email')}
+            {input('email', 'biosentials@biosentials.com.ng', 'email')}
           </Field>
           <Field label="Phone Number">
             {input('phone', '+234…', 'tel')}

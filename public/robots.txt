@@ -4,4 +4,4 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/
 
-Sitemap: https://biosentials.ng/sitemap.xml
+Sitemap: https://biosentials.com.ng/sitemap.xml

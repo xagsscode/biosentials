@@ -158,7 +158,7 @@ export default function AdminLayout() {
             <p className="text-gray-800 font-semibold text-sm">Biosentials CMS</p>
           </div>
           <span className="text-xs text-gray-400 hidden sm:block">
-            biosentials.ng — Admin
+            biosentials.com.ng — Admin
           </span>
         </header>
 

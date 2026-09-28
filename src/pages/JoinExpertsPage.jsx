@@ -624,7 +624,7 @@ export default function JoinExpertsPage() {
                     <p className="text-red-700 text-sm">
                       Something went wrong while submitting your profile. Please try again. If the
                       problem persists, contact us directly at{' '}
-                      <a href="mailto:biosentials@gmail.com" className="underline">biosentials@gmail.com</a>.
+                      <a href="mailto:biosentials@biosentials.com.ng" className="underline">biosentials@biosentials.com.ng</a>.
                     </p>
                   </div>
                 )}

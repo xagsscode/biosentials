@@ -1,6 +1,6 @@
 # Biosentials Global Services Ltd — Website
 
-**biosentials.ng** | Solutions in Science & Technology
+**biosentials.com.ng** | Solutions in Science & Technology
 
 A production-ready corporate website and CMS for Biosentials Global Services Ltd, built with React + Vite + Firebase.
 
@@ -207,6 +207,6 @@ firebase deploy --only hosting
 
 **Biosentials Global Services Ltd**  
 CAC Registration No.: 1303133  
-Email: biosentials@gmail.com  
+Email: biosentials@biosentials.com.ng<br>
 Address: No. 254 Danhassan Street, Off Zaria Road, Kano, Kano State, Nigeria  
-Website: biosentials.ng
+Website: biosentials.com.ng
