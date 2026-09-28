@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Leaf, FlaskConical, Factory, ArrowRight, CheckCircle } from 'lucide-react';
+import { Leaf, FlaskConical, Factory, CheckCircle } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import CTASection from '../components/CTASection';
 

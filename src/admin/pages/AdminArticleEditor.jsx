@@ -93,7 +93,7 @@ export default function AdminArticleEditor() {
       const url = await uploadFile(file, path, setUploadProgress);
       handleChange('featuredImage', url);
       showToast('Image uploaded successfully.');
-    } catch (err) {
+    } catch {
       showToast('Image upload failed.', 'error');
     } finally {
       setUploading(false);

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import logo from '../assets/logo1.png';
@@ -23,14 +23,9 @@ const navLinks = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 20);
   const [dropdown, setDropdown] = useState(null);
-  const location = useLocation();
 
-  useEffect(() => {
-    setOpen(false);
-    setDropdown(null);
-  }, [location]);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 20);
@@ -40,23 +35,24 @@ export default function Navbar() {
 
   return (
     <header
+      onKeyDown={(event) => { if (event.key === 'Escape') setOpen(false); }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled ? 'bg-white shadow-md' : 'bg-white/95 backdrop-blur-sm'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 xl:px-8">
+        <div className="flex items-center justify-between h-16 xl:h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center flex-shrink-0">
             <img
               src={logo}
               alt="Biosentials Global Services Ltd"
-              className="h-10 lg:h-12 w-auto object-contain"
+              className="h-10 xl:h-12 w-auto object-contain"
             />
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-1">
             {navLinks.map((link) =>
               link.children ? (
                 <div
@@ -64,8 +60,10 @@ export default function Navbar() {
                   className="relative"
                   onMouseEnter={() => setDropdown(link.label)}
                   onMouseLeave={() => setDropdown(null)}
+                  onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setDropdown(null); }}
+                  onKeyDown={(event) => { if (event.key === 'Escape') { setDropdown(null); event.currentTarget.querySelector('button').focus(); } }}
                 >
-                  <button className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 hover:text-[#1a5c38] transition-colors rounded-md hover:bg-[#e8f5ee]">
+                  <button aria-expanded={dropdown === link.label} onClick={() => setDropdown(dropdown === link.label ? null : link.label)} className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 hover:text-[#1a5c38] transition-colors rounded-md hover:bg-[#e8f5ee]">
                     {link.label}
                     <ChevronDown size={14} />
                   </button>
@@ -76,7 +74,7 @@ export default function Navbar() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 8 }}
                         transition={{ duration: 0.15 }}
-                        className="absolute top-full left-0 mt-1 w-56 bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden"
+                        className="absolute top-full left-0 w-56 bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden"
                       >
                         {link.children.map((child) => (
                           <NavLink
@@ -125,9 +123,10 @@ export default function Navbar() {
           {/* Mobile hamburger */}
           <button
             onClick={() => setOpen(!open)}
-            className="lg:hidden p-2 rounded-md text-gray-700 hover:text-[#1a5c38] hover:bg-[#e8f5ee] transition-colors"
+            className="xl:hidden p-2 rounded-md text-gray-700 hover:text-[#1a5c38] hover:bg-[#e8f5ee] transition-colors"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
+            aria-controls="mobile-navigation"
           >
             {open ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -142,13 +141,15 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden bg-white border-t border-gray-100 overflow-hidden"
+            id="mobile-navigation"
+            className="xl:hidden bg-white border-t border-gray-100 overflow-y-auto max-h-[calc(100dvh-4rem)]"
           >
             <div className="px-4 py-4 space-y-1">
               {navLinks.map((link) =>
                 link.children ? (
                   <div key={link.label}>
                     <button
+                      aria-expanded={dropdown === link.label}
                       onClick={() =>
                         setDropdown(dropdown === link.label ? null : link.label)
                       }

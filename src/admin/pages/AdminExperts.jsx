@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   UserCheck, Search, Archive, Trash2, X, ChevronRight,
@@ -60,7 +60,6 @@ function ExpertDetailModal({ expert, onClose, onStatusChange, onSaveNote }) {
     }
   }
 
-  const sc = STATUS_COLORS[selectedStatus] || STATUS_COLORS['New'];
   const qualifications = Array.isArray(expert.qualifications) ? expert.qualifications : [];
 
   return (
@@ -286,19 +285,20 @@ export default function AdminExperts() {
   const [selected, setSelected] = useState(null);
   const [toast, setToast] = useState(null);
 
-  useEffect(() => { loadExperts(); }, []);
+  const loadExperts = useCallback(() => {
+    return getCollection('experts')
+      .then((data) => {
+        setExperts(data.sort((a, b) => {
+          const aTime = a.createdAt?.seconds || 0;
+          const bTime = b.createdAt?.seconds || 0;
+          return bTime - aTime;
+        }));
+      })
+      .catch(console.error)
+      .finally(() => setLoading(false));
+  }, []);
 
-  async function loadExperts() {
-    try {
-      const data = await getCollection('experts');
-      setExperts(data.sort((a, b) => {
-        const aTime = a.createdAt?.seconds || 0;
-        const bTime = b.createdAt?.seconds || 0;
-        return bTime - aTime;
-      }));
-    } catch (err) { console.error(err); }
-    finally { setLoading(false); }
-  }
+  useEffect(() => { loadExperts(); }, [loadExperts]);
 
   function showToast(msg, type = 'success') {
     setToast({ msg, type });

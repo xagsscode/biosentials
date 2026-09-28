@@ -1,5 +1,5 @@
+import { COMPANY_ADDRESS } from '../site';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
 import { Microscope, Globe, ShieldCheck, Users, Sprout, TrendingUp, ArrowRight, Award } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import CTASection from '../components/CTASection';
@@ -75,7 +75,7 @@ export default function AboutPage() {
                   { label: 'CAC Registration', value: '1303133' },
                   { label: 'Website', value: 'biosentials.ng' },
                   { label: 'Email', value: 'biosentials@gmail.com' },
-                  { label: 'Address', value: 'No. 254 Danhassan Street, Off Zaria Road, Kano, Kano State, Nigeria' },
+                  { label: 'Address', value: COMPANY_ADDRESS },
                 ].map((item) => (
                   <div key={item.label} className="flex flex-col sm:flex-row sm:gap-4">
                     <dt className="text-sm font-semibold text-[#1a5c38] sm:w-36 flex-shrink-0">{item.label}</dt>

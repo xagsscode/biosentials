@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Calendar, Tag, ArrowLeft, BookOpen, User } from 'lucide-react';
+import { Calendar, Tag, ArrowLeft, User } from 'lucide-react';
 import { getArticleBySlug } from '../firebase/firestore';
 
 function Skeleton() {
@@ -13,7 +13,7 @@ function Skeleton() {
       <div className="aspect-[16/9] bg-gray-200 rounded-2xl mb-10" />
       <div className="space-y-3">
         {[...Array(8)].map((_, i) => (
-          <div key={i} className="h-4 bg-gray-200 rounded" style={{ width: `${75 + Math.random() * 25}%` }} />
+          <div key={i} className="h-4 bg-gray-200 rounded" style={{ width: `${75 + (i % 4) * 8}%` }} />
         ))}
       </div>
     </div>
@@ -37,6 +37,10 @@ export default function ArticlePage() {
       .finally(() => setLoading(false));
   }, [slug]);
 
+  useEffect(() => {
+    if (article) document.title = `${article.seoTitle || article.title} | Biosentials`;
+  }, [article]);
+
   if (loading) return <div className="pt-20"><Skeleton /></div>;
   if (notFound) return <Navigate to="/insights" replace />;
   if (!article) return null;
@@ -49,10 +53,6 @@ export default function ArticlePage() {
 
   return (
     <>
-      {/* SEO meta via document title */}
-      {typeof document !== 'undefined' && (
-        (document.title = `${article.seoTitle || article.title} | Biosentials`)
-      )}
 
       <article className="pt-24 pb-20">
         {/* Header */}

@@ -6,7 +6,6 @@ import {
   Sprout, Beaker, Factory, Building2, Layers, Users,
   GraduationCap, UserCheck, ShieldCheck, Target,
 } from 'lucide-react';
-import CTASection from '../components/CTASection';
 import logo from '../assets/logo2.png';
 import imgResearch from '../assets/research1.jpeg';
 import imgTechnology from '../assets/technology.jpg';
@@ -110,7 +109,7 @@ function HeroSection() {
             className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white leading-tight mb-4"
           >
             To Useful,{' '}
-            <span className="text-[#c9860a]">Scalable</span>{' '}
+            <span className="text-[#edbc57]">Scalable</span>{' '}
             Solutions.
           </motion.h1>
 
@@ -133,8 +132,12 @@ function HeroSection() {
           </motion.p>
         </motion.div>
 
+        <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-12">
+          <Link to="/solutions" className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-[#0f3d24] font-semibold rounded-full hover:bg-green-50 transition-colors">Explore our solutions <ArrowRight size={18} /></Link>
+          <Link to="/contact" className="inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-white/40 text-white font-semibold rounded-full hover:bg-white/10 transition-colors">Discuss your project <ArrowRight size={18} /></Link>
+        </div>
         {/* ── Four Pillar Cards ── */}
-        <div className="grid sm:grid-cols-2 gap-5 pb-0">
+        <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-5 pb-10">
           {pillars.map((p, i) => (
             <motion.div
               key={p.id}

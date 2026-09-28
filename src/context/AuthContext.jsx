@@ -1,8 +1,8 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { onAuthChange } from '../firebase/auth';
 import { isAdminUser } from '../firebase/firestore';
 
-const AuthContext = createContext(null);
+import { AuthContext } from './auth-context';
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -10,13 +10,19 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let version = 0;
     const unsub = onAuthChange(async (firebaseUser) => {
+      const currentVersion = ++version;
+      setLoading(true);
+      setIsAdmin(false);
       setUser(firebaseUser);
       if (firebaseUser) {
         try {
           const adminStatus = await isAdminUser(firebaseUser.uid);
+          if (version !== currentVersion) return;
           setIsAdmin(adminStatus);
         } catch {
+          if (version !== currentVersion) return;
           setIsAdmin(false);
         }
       } else {
@@ -24,7 +30,7 @@ export function AuthProvider({ children }) {
       }
       setLoading(false);
     });
-    return unsub;
+    return () => { version += 1; unsub(); };
   }, []);
 
   return (
@@ -32,10 +38,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth must be used within AuthProvider');
-  return ctx;
 }

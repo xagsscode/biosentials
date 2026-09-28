@@ -1,6 +1,7 @@
+import { COMPANY_ADDRESS } from '../../site';
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Save, Globe, Mail, MapPin, Phone, RefreshCw } from 'lucide-react';
+import { Save, Globe, RefreshCw } from 'lucide-react';
 import { getSiteSettings, setDocument } from '../../firebase/firestore';
 
 const defaultSettings = {
@@ -8,7 +9,7 @@ const defaultSettings = {
   tagline: 'Solutions in Science & Technology',
   email: 'biosentials@gmail.com',
   phone: '',
-  address: 'No. 254 Danhassan Street, Off Zaria Road, Kano, Kano State, Nigeria',
+  address: COMPANY_ADDRESS,
   cacNumber: '1303133',
   website: 'https://biosentials.ng',
   seoTitle: 'Biosentials Global Services Ltd | Solutions in Science & Technology',
@@ -67,7 +68,7 @@ export default function AdminSettings() {
     try {
       await setDocument('siteSettings', 'main', settings);
       showToast('Settings saved successfully.');
-    } catch (err) {
+    } catch {
       showToast('Failed to save settings.', 'error');
     } finally {
       setSaving(false);

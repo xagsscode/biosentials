@@ -62,8 +62,8 @@ export const getPublishedArticles = async (limitCount = 50) => {
   ]);
   return results
     .sort((a, b) => {
-      const aTime = a.publishedAt?.seconds ?? a.publishedAt?.toMillis?.() / 1000 ?? 0;
-      const bTime = b.publishedAt?.seconds ?? b.publishedAt?.toMillis?.() / 1000 ?? 0;
+      const aTime = a.publishedAt?.seconds ?? (a.publishedAt?.toMillis?.() ?? 0) / 1000;
+      const bTime = b.publishedAt?.seconds ?? (b.publishedAt?.toMillis?.() ?? 0) / 1000;
       return bTime - aTime;
     })
     .slice(0, limitCount);

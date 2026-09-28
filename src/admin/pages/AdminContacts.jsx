@@ -1,8 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   MessageSquare, Search, Mail, Archive, Trash2, CheckCircle,
-  Filter, X, ChevronDown, ChevronRight
+  X, ChevronRight
 } from 'lucide-react';
 import { getCollection, updateDocument, deleteDocument } from '../../firebase/firestore';
 
@@ -107,15 +107,16 @@ export default function AdminContacts() {
   const [selected, setSelected] = useState(null);
   const [toast, setToast] = useState(null);
 
-  useEffect(() => { loadEnquiries(); }, []);
+  const loadEnquiries = useCallback(() => {
+    return getCollection('contacts')
+      .then((data) => {
+        setEnquiries(data.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)));
+      })
+      .catch(console.error)
+      .finally(() => setLoading(false));
+  }, []);
 
-  async function loadEnquiries() {
-    try {
-      const data = await getCollection('contacts');
-      setEnquiries(data.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)));
-    } catch (err) { console.error(err); }
-    finally { setLoading(false); }
-  }
+  useEffect(() => { loadEnquiries(); }, [loadEnquiries]);
 
   function showToast(msg, type = 'success') {
     setToast({ msg, type });
@@ -136,7 +137,7 @@ export default function AdminContacts() {
         showToast(`Marked as ${action}.`);
       }
       if (selected?.id === id) setSelected(null);
-    } catch (err) {
+    } catch {
       showToast('Action failed.', 'error');
     }
   }

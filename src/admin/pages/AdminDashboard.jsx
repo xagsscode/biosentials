@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FileText, MessageSquare, Eye, Clock, CheckCircle, ArrowRight, TrendingUp } from 'lucide-react';
-import { getCollection, where } from '../../firebase/firestore';
+import { getCollection } from '../../firebase/firestore';
 
 function StatCard({ icon: Icon, label, value, sub, color, to, delay }) {
   const card = (

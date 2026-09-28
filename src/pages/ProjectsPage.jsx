@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { AlertTriangle, Leaf, Palmtree, Cog, Users, Sprout, CheckCircle } from 'lucide-react';
+import { AlertTriangle, Leaf, Users, Sprout, CheckCircle } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import CTASection from '../components/CTASection';
 

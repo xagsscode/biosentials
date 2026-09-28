@@ -1,3 +1,4 @@
+import { COMPANY_ADDRESS } from '../site';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle, AlertCircle, Send } from 'lucide-react';
@@ -38,7 +39,7 @@ export default function ContactPage() {
     const errs = {};
     if (!form.fullName.trim()) errs.fullName = 'Full name is required';
     if (!form.email.trim()) errs.email = 'Email is required';
-    else if (!/\S+@\S+\.\S+/.test(form.email)) errs.email = 'Enter a valid email address';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) errs.email = 'Enter a valid email address';
     if (!form.enquiryType) errs.enquiryType = 'Please select an enquiry type';
     if (!form.message.trim()) errs.message = 'Please include a message';
     return errs;
@@ -47,7 +48,11 @@ export default function ContactPage() {
   async function handleSubmit(e) {
     e.preventDefault();
     const errs = validate();
-    if (Object.keys(errs).length) { setErrors(errs); return; }
+    if (Object.keys(errs).length) {
+      setErrors(errs);
+      document.getElementById(Object.keys(errs)[0])?.focus();
+      return;
+    }
     setErrors({});
     setStatus('loading');
     try {
@@ -73,7 +78,14 @@ export default function ContactPage() {
         description="Have a scientific, technological, commercial or partnership challenge? Tell us about it and our team will get back to you."
       />
 
-      <section className="py-20 bg-[#f8f6f0]">
+      <section className="py-14 sm:py-20 bg-[#f8f6f0]">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+          <div className="rounded-2xl border border-green-900/10 bg-white p-6 sm:p-8">
+            <h2 className="font-display text-xl font-bold text-[#0f3d24] mb-2">Find us in Kano</h2>
+            <address className="not-italic text-gray-600 leading-relaxed">{COMPANY_ADDRESS}</address>
+            <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(COMPANY_ADDRESS)}`} target="_blank" rel="noreferrer" className="inline-flex mt-4 text-sm font-semibold text-[#1a5c38] underline underline-offset-4">View location on Google Maps</a>
+          </div>
+        </div>
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -81,7 +93,7 @@ export default function ContactPage() {
             viewport={{ once: true }}
             className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden"
           >
-            <div className="bg-[#0f3d24] px-8 py-8">
+            <div className="bg-[#0f3d24] px-5 sm:px-8 py-8">
               <h2 className="font-display text-2xl font-bold text-white mb-2">
                 Send Us an Enquiry
               </h2>
@@ -90,12 +102,12 @@ export default function ContactPage() {
               </p>
             </div>
 
-            <div className="p-8">
+            <div className="p-5 sm:p-8">
               {status === 'success' ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="py-12 text-center"
+                  role="status" className="py-12 text-center"
                 >
                   <div className="w-16 h-16 bg-[#e8f5ee] rounded-full flex items-center justify-center mx-auto mb-4">
                     <CheckCircle size={32} className="text-[#1a5c38]" />
@@ -120,16 +132,16 @@ export default function ContactPage() {
                       <label htmlFor="fullName" className="block text-sm font-semibold text-gray-700 mb-1.5">
                         Full Name <span className="text-red-500">*</span>
                       </label>
-                      <input id="fullName" type="text" value={form.fullName}
+                      <input id="fullName" autoComplete="name" required aria-invalid={!!errors.fullName} aria-describedby={errors.fullName ? "fullName-error" : undefined} type="text" value={form.fullName}
                         onChange={e => setForm(f => ({ ...f, fullName: e.target.value }))}
                         className={inputClass('fullName')} />
-                      {errors.fullName && <p className="text-red-500 text-xs mt-1">{errors.fullName}</p>}
+                      {errors.fullName && <p id="fullName-error" role="alert" className="text-red-500 text-xs mt-1">{errors.fullName}</p>}
                     </div>
                     <div>
                       <label htmlFor="organisation" className="block text-sm font-semibold text-gray-700 mb-1.5">
                         Organisation
                       </label>
-                      <input id="organisation" type="text" value={form.organisation}
+                      <input id="organisation" autoComplete="organization" type="text" value={form.organisation}
                         onChange={e => setForm(f => ({ ...f, organisation: e.target.value }))}
                         className={inputClass('organisation')} />
                     </div>
@@ -137,16 +149,16 @@ export default function ContactPage() {
                       <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-1.5">
                         Email Address <span className="text-red-500">*</span>
                       </label>
-                      <input id="email" type="email" value={form.email}
+                      <input id="email" autoComplete="email" required aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} type="email" value={form.email}
                         onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
                         className={inputClass('email')} />
-                      {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
+                      {errors.email && <p id="email-error" role="alert" className="text-red-500 text-xs mt-1">{errors.email}</p>}
                     </div>
                     <div>
                       <label htmlFor="phone" className="block text-sm font-semibold text-gray-700 mb-1.5">
                         Phone Number
                       </label>
-                      <input id="phone" type="tel" value={form.phone}
+                      <input id="phone" autoComplete="tel" type="tel" value={form.phone}
                         onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
                         className={inputClass('phone')} />
                     </div>
@@ -156,13 +168,13 @@ export default function ContactPage() {
                     <label htmlFor="enquiryType" className="block text-sm font-semibold text-gray-700 mb-1.5">
                       Enquiry Type <span className="text-red-500">*</span>
                     </label>
-                    <select id="enquiryType" value={form.enquiryType}
+                    <select id="enquiryType" required aria-invalid={!!errors.enquiryType} aria-describedby={errors.enquiryType ? "enquiryType-error" : undefined} value={form.enquiryType}
                       onChange={e => setForm(f => ({ ...f, enquiryType: e.target.value }))}
                       className={inputClass('enquiryType')}>
                       <option value="">Select enquiry type…</option>
                       {ENQUIRY_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
                     </select>
-                    {errors.enquiryType && <p className="text-red-500 text-xs mt-1">{errors.enquiryType}</p>}
+                    {errors.enquiryType && <p id="enquiryType-error" role="alert" className="text-red-500 text-xs mt-1">{errors.enquiryType}</p>}
                   </div>
 
                   <div>
@@ -179,15 +191,15 @@ export default function ContactPage() {
                     <label htmlFor="message" className="block text-sm font-semibold text-gray-700 mb-1.5">
                       Message <span className="text-red-500">*</span>
                     </label>
-                    <textarea id="message" rows={6} value={form.message}
+                    <textarea id="message" required aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-error" : undefined} rows={6} value={form.message}
                       onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
                       placeholder="Tell us about your project, challenge or partnership interest…"
                       className={`${inputClass('message')} resize-none`} />
-                    {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message}</p>}
+                    {errors.message && <p id="message-error" role="alert" className="text-red-500 text-xs mt-1">{errors.message}</p>}
                   </div>
 
                   {status === 'error' && (
-                    <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 rounded-xl">
+                    <div role="alert" className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 rounded-xl">
                       <AlertCircle size={16} className="text-red-500 flex-shrink-0" />
                       <p className="text-red-700 text-sm">
                         Something went wrong. Please try again.

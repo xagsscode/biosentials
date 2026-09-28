@@ -1,3 +1,4 @@
+import { COMPANY_ADDRESS } from '../site';
 import { Link } from 'react-router-dom';
 import logo from '../assets/logo1.png';
 
@@ -19,6 +20,7 @@ export default function Footer() {
             <p className="text-green-200 text-sm leading-relaxed mb-5">
               Science-led agrifood biotechnology for a more productive, resilient and circular Africa.
             </p>
+            <address className="text-green-100 text-sm leading-relaxed not-italic mb-5">{COMPANY_ADDRESS}</address>
             <Link
               to="/contact"
               className="inline-block px-5 py-2.5 bg-[#c9860a] text-white text-sm font-semibold rounded-full hover:bg-[#b5780a] transition-colors"
@@ -93,7 +95,7 @@ export default function Footer() {
       <div className="border-t border-green-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-green-300 text-xs">
-            © 2026 Biosentials Global Services Ltd. All rights reserved.
+            © {new Date().getFullYear()} Biosentials Global Services Ltd. All rights reserved.
           </p>
           <p className="text-green-400 text-xs">Nigeria</p>
         </div>

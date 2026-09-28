@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import {
-  Users, GraduationCap, Briefcase, Globe, Upload, CheckCircle,
+  Upload, CheckCircle,
   AlertCircle, Plus, Trash2, ArrowRight, X,
 } from 'lucide-react';
 import PageHero from '../components/PageHero';

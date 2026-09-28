@@ -66,3 +66,16 @@ body {
 .prose li { margin-bottom: 0.5rem; color: #374151; line-height: 1.75; }
 .prose strong { color: #1a5c38; font-weight: 600; }
 .prose a { color: #1a5c38; text-decoration: underline; }
+
+/* Keep keyboard navigation visible and long content within small screens. */
+.skip-link { position: fixed; top: 0.75rem; left: 1rem; z-index: 100; padding: 0.75rem 1rem; background: white; color: #0f3d24; border-radius: 0.5rem; transform: translateY(-180%); }
+.skip-link:focus { transform: translateY(0); }
+main { overflow-wrap: break-word; overflow-x: clip; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled), select { cursor: pointer; }
+.prose img { max-width: 100%; height: auto; border-radius: 0.75rem; }
+.prose pre { overflow-x: auto; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

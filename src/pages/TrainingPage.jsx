@@ -115,9 +115,6 @@ const trainingAreas = [
   },
 ];
 
-const greenPulseStats = [
-  { value: '1,500+', label: 'Youth targeted for training and employment', note: 'GreenPulse Concept Target' },
-];
 
 export default function TrainingPage() {
   return (

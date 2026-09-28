@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Plus, Search, Edit, Trash2, Eye, EyeOff, FileText } from 'lucide-react';
@@ -41,18 +41,16 @@ export default function AdminArticles() {
   const [confirm, setConfirm] = useState(null);
   const [toast, setToast] = useState(null);
 
-  useEffect(() => { loadArticles(); }, []);
+  const loadArticles = useCallback(() => {
+    return getCollection('articles')
+      .then((data) => {
+        setArticles(data.sort((a, b) => (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0)));
+      })
+      .catch(console.error)
+      .finally(() => setLoading(false));
+  }, []);
 
-  async function loadArticles() {
-    try {
-      const data = await getCollection('articles');
-      setArticles(data.sort((a, b) => (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0)));
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  }
+  useEffect(() => { loadArticles(); }, [loadArticles]);
 
   function showToast(msg, type = 'success') {
     setToast({ msg, type });
@@ -64,7 +62,7 @@ export default function AdminArticles() {
       await deleteDocument('articles', id);
       setArticles((prev) => prev.filter((a) => a.id !== id));
       showToast('Article deleted successfully.');
-    } catch (err) {
+    } catch {
       showToast('Failed to delete article.', 'error');
     }
     setConfirm(null);
@@ -82,7 +80,7 @@ export default function AdminArticles() {
         prev.map((a) => (a.id === article.id ? { ...a, ...updateData } : a))
       );
       showToast(`Article ${newStatus === 'published' ? 'published' : 'unpublished'}.`);
-    } catch (err) {
+    } catch {
       showToast('Failed to update article.', 'error');
     }
   }

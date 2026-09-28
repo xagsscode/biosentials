@@ -11,17 +11,17 @@ service cloud.firestore {
     // ── Public reads for published content ──────────────────────────────────
 
     match /articles/{docId} {
-      allow read: if resource.data.status == 'published';
+      allow read: if isAdmin() || resource.data.status == 'published';
       allow write: if isAdmin();
     }
 
     match /solutions/{docId} {
-      allow read: if resource.data.status == 'published';
+      allow read: if isAdmin() || resource.data.status == 'published';
       allow write: if isAdmin();
     }
 
     match /projects/{docId} {
-      allow read: if resource.data.status == 'published';
+      allow read: if isAdmin() || resource.data.status == 'published';
       allow write: if isAdmin();
     }
 
@@ -31,7 +31,7 @@ service cloud.firestore {
     }
 
     match /partners/{docId} {
-      allow read: if resource.data.status == 'published';
+      allow read: if isAdmin() || resource.data.status == 'published';
       allow write: if isAdmin();
     }
 

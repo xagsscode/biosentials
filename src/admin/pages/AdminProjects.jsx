@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { Plus, Edit, Trash2, Eye, EyeOff, X, Save, Upload } from 'lucide-react';
 import { getCollection, addDocument, updateDocument, deleteDocument } from '../../firebase/firestore';
@@ -154,15 +154,16 @@ export default function AdminProjects() {
   const [toast, setToast] = useState(null);
   const [confirmDelete, setConfirmDelete] = useState(null);
 
-  useEffect(() => { load(); }, []);
+  const load = useCallback(() => {
+    return getCollection('projects')
+      .then((data) => {
+        setProjects(data.sort((a, b) => (a.order || 0) - (b.order || 0)));
+      })
+      .catch(console.error)
+      .finally(() => setLoading(false));
+  }, []);
 
-  async function load() {
-    try {
-      const data = await getCollection('projects');
-      setProjects(data.sort((a, b) => (a.order || 0) - (b.order || 0)));
-    } catch (err) { console.error(err); }
-    finally { setLoading(false); }
-  }
+  useEffect(() => { load(); }, [load]);
 
   function showToast(msg, type = 'success') {
     setToast({ msg, type });
@@ -180,7 +181,7 @@ export default function AdminProjects() {
         setProjects((prev) => [...prev, { ...form, id: ref.id }]);
         showToast('Project created.');
       }
-    } catch (err) { showToast('Failed to save.', 'error'); }
+    } catch { showToast('Failed to save.', 'error'); }
     setModal(null);
   }
 
@@ -189,7 +190,7 @@ export default function AdminProjects() {
       await deleteDocument('projects', id);
       setProjects((prev) => prev.filter((p) => p.id !== id));
       showToast('Project deleted.');
-    } catch (err) { showToast('Failed to delete.', 'error'); }
+    } catch { showToast('Failed to delete.', 'error'); }
     setConfirmDelete(null);
   }
 
@@ -198,7 +199,7 @@ export default function AdminProjects() {
     try {
       await updateDocument('projects', proj.id, { status: newStatus });
       setProjects((prev) => prev.map((p) => p.id === proj.id ? { ...p, status: newStatus } : p));
-    } catch (err) { showToast('Failed to update.', 'error'); }
+    } catch { showToast('Failed to update.', 'error'); }
   }
 
   return (

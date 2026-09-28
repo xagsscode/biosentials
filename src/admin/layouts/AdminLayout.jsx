@@ -6,7 +6,7 @@ import {
   LogOut, Menu, X, Lightbulb, Layers, ExternalLink, ChevronRight, UserCheck,
 } from 'lucide-react';
 import { logout } from '../../firebase/auth';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../context/auth-context';
 import logo from '../../assets/logo1.png';
 
 const navItems = [

@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Upload, Trash2, Copy, Check, Image as ImageIcon, X, FolderOpen } from 'lucide-react';
+import { Upload, Trash2, Copy, Check, X, FolderOpen } from 'lucide-react';
 import { uploadFile, listFiles, deleteFile } from '../../firebase/storage';
 
 export default function AdminMedia() {
@@ -14,20 +14,16 @@ export default function AdminMedia() {
   const [deleting, setDeleting] = useState(null);
   const fileInputRef = useRef();
 
-  useEffect(() => { loadFiles(); }, []);
+  const loadFiles = useCallback(() => {
+    return listFiles('uploads')
+      .then((data) => {
+        setFiles(data.reverse());
+      })
+      .catch(() => setFiles([]))
+      .finally(() => setLoading(false));
+  }, []);
 
-  async function loadFiles() {
-    setLoading(true);
-    try {
-      const data = await listFiles('uploads');
-      setFiles(data.reverse());
-    } catch (err) {
-      // empty or no uploads folder yet — that's fine
-      setFiles([]);
-    } finally {
-      setLoading(false);
-    }
-  }
+  useEffect(() => { loadFiles(); }, [loadFiles]);
 
   function showToast(msg, type = 'success') {
     setToast({ msg, type });
@@ -65,7 +61,7 @@ export default function AdminMedia() {
       await deleteFile(file.fullPath);
       setFiles((prev) => prev.filter((f) => f.fullPath !== file.fullPath));
       showToast('File deleted.');
-    } catch (err) {
+    } catch {
       showToast('Failed to delete file.', 'error');
     } finally {
       setDeleting(null);

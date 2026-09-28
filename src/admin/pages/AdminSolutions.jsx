@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { Plus, Edit, Trash2, GripVertical, Eye, EyeOff, X, Save } from 'lucide-react';
 import { getCollection, addDocument, updateDocument, deleteDocument } from '../../firebase/firestore';
@@ -119,15 +119,16 @@ export default function AdminSolutions() {
   const [toast, setToast] = useState(null);
   const [confirmDelete, setConfirmDelete] = useState(null);
 
-  useEffect(() => { load(); }, []);
+  const load = useCallback(() => {
+    return getCollection('solutions')
+      .then((data) => {
+        setSolutions(data.sort((a, b) => (a.order || 0) - (b.order || 0)));
+      })
+      .catch(console.error)
+      .finally(() => setLoading(false));
+  }, []);
 
-  async function load() {
-    try {
-      const data = await getCollection('solutions');
-      setSolutions(data.sort((a, b) => (a.order || 0) - (b.order || 0)));
-    } catch (err) { console.error(err); }
-    finally { setLoading(false); }
-  }
+  useEffect(() => { load(); }, [load]);
 
   function showToast(msg, type = 'success') {
     setToast({ msg, type });
@@ -145,7 +146,7 @@ export default function AdminSolutions() {
         setSolutions((prev) => [...prev, { ...form, id: ref.id }]);
         showToast('Solution created.');
       }
-    } catch (err) {
+    } catch {
       showToast('Failed to save.', 'error');
     }
     setModal(null);
@@ -156,7 +157,7 @@ export default function AdminSolutions() {
       await deleteDocument('solutions', id);
       setSolutions((prev) => prev.filter((s) => s.id !== id));
       showToast('Solution deleted.');
-    } catch (err) {
+    } catch {
       showToast('Failed to delete.', 'error');
     }
     setConfirmDelete(null);
@@ -167,7 +168,7 @@ export default function AdminSolutions() {
     try {
       await updateDocument('solutions', sol.id, { status: newStatus });
       setSolutions((prev) => prev.map((s) => s.id === sol.id ? { ...s, status: newStatus } : s));
-    } catch (err) { showToast('Failed to update.', 'error'); }
+    } catch { showToast('Failed to update.', 'error'); }
   }
 
   return (
