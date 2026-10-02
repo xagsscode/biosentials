@@ -1,3 +1,4 @@
+import TechnologyGateway from '../components/TechnologyGateway';
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useInView } from 'framer-motion';
@@ -866,6 +867,7 @@ export default function HomePage() {
       <BiofactorySection />
       <InitiativesSection />
       <SolutionsPreview />
+      <TechnologyGateway />
       <ExpertNetworkSection />
       <PartnershipCTA />
     </>

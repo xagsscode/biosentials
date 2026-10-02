@@ -1,3 +1,4 @@
+import { useSearchParams } from 'react-router-dom';
 import { COMPANY_ADDRESS } from '../site';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
@@ -8,6 +9,7 @@ import PageHero from '../components/PageHero';
 const ENQUIRY_TYPES = [
   'General Enquiry',
   'Technology Development',
+  'Brazil–Africa Technology Gateway',
   'Biotechnology',
   'Clean Planting Materials',
   'Biological Solutions',
@@ -31,7 +33,18 @@ const initialForm = {
 };
 
 export default function ContactPage() {
-  const [form, setForm] = useState(initialForm);
+  const [searchParams] = useSearchParams();
+  const [form, setForm] = useState(() => {
+    const gateway = searchParams.get('gateway');
+    if (!['opportunities', 'technology-request'].includes(gateway)) return initialForm;
+    return {
+      ...initialForm,
+      enquiryType: 'Brazil–Africa Technology Gateway',
+      subject: gateway === 'technology-request'
+        ? 'Brazil–Africa Gateway: Technology request'
+        : 'Brazil–Africa Gateway: Explore opportunities',
+    };
+  });
   const [status, setStatus] = useState('idle');
   const [errors, setErrors] = useState({});
 
