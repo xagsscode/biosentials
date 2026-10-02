@@ -1,3 +1,4 @@
+import PartnersSection from '../components/PartnersSection';
 import TechnologyGateway from '../components/TechnologyGateway';
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
@@ -861,6 +862,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <PartnersSection />
       <WhoWeAre />
       <TrainingSection />
       <ProcessSection />
