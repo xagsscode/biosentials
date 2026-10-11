@@ -83,7 +83,7 @@ export default function PartnersPage() {
         badge="Partners"
         title="Partnership for impact."
         subtitle="Built for collaboration."
-        description="Biosentials grows through partnerships — with research institutions, industry, investors and international organisations who share our commitment to science-led development for Africa."
+        description="We work with businesses, research institutions, governments, investors and development partners to connect scientific knowledge with validation, technology transfer and enterprise capability. The engagement options below describe potential mechanisms, not confirmed transactions."
       />
 
       {/* Partner types */}

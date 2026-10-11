@@ -1,3 +1,4 @@
+import { company } from '../../content/company';
 import { COMPANY_ADDRESS } from '../../site';
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
@@ -12,9 +13,9 @@ const defaultSettings = {
   address: COMPANY_ADDRESS,
   cacNumber: '1303133',
   website: 'https://biosentials.com.ng',
-  seoTitle: 'Biosentials Global Services Ltd | Solutions in Science & Technology',
-  seoDescription: 'Biosentials Global Services Ltd translates bioscience, biotechnology and applied technology into practical products, services and enterprise solutions for agriculture, food, nutrition and sustainable development.',
-  footerText: 'Science-led agrifood biotechnology for a more productive, resilient and circular Africa.',
+  seoTitle: company.seoTitle,
+  seoDescription: company.seoDescription,
+  footerText: company.seoDescription,
   twitterUrl: '',
   linkedinUrl: '',
   facebookUrl: '',

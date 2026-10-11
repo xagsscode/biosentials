@@ -1,6 +1,8 @@
+import { company } from '../content/company';
+import ValuePathway from '../components/ValuePathway';
 import { COMPANY_ADDRESS } from '../site';
 import { motion } from 'framer-motion';
-import { Microscope, Globe, ShieldCheck, Users, Sprout, TrendingUp, ArrowRight, Award } from 'lucide-react';
+import { Microscope, Globe, ShieldCheck, Users, Sprout, TrendingUp, Award } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import CTASection from '../components/CTASection';
 
@@ -13,22 +15,15 @@ const values = [
   { icon: ShieldCheck, title: 'Institutionally Trusted', desc: 'Professional financial and operational support trusted by international organisations.' },
 ];
 
-const scienceChain = [
-  { step: '01', label: 'Science', desc: 'Biological knowledge, research and scientific expertise.' },
-  { step: '02', label: 'Technology', desc: 'Applied technology, process development and platform building.' },
-  { step: '03', label: 'Product Development', desc: 'Transforming science into practical products and services.' },
-  { step: '04', label: 'Commercialisation', desc: 'Bringing solutions to market through partnerships and licensing.' },
-  { step: '05', label: 'Impact', desc: 'Creating lasting change for farmers, communities and the environment.' },
-];
 
 export default function AboutPage() {
   return (
     <>
       <PageHero
         badge="About Biosentials"
-        title="A science-led African company."
-        subtitle="Connecting research, technology and enterprise."
-        description="Biosentials Global Services Ltd is an innovation-driven company focused on developing and translating bioscience solutions into products, services and scalable enterprises across Nigeria and the wider African continent."
+        title="A Knowledge and Technology Enterprise"
+        subtitle="Solutions in Science & Technology"
+        description={company.proposition}
       />
 
       {/* Mission section */}
@@ -42,24 +37,18 @@ export default function AboutPage() {
               transition={{ duration: 0.6 }}
             >
               <span className="inline-block px-4 py-1.5 bg-[#1a5c38]/10 text-[#1a5c38] text-xs font-semibold rounded-full tracking-wider uppercase mb-5">
-                Our Mission
+                Our Purpose
               </span>
               <h2 className="font-display text-3xl md:text-4xl font-bold text-[#0f3d24] mb-6 leading-tight">
-                Translating bioscience into real, scalable solutions.
+                Science, Technology and Enterprise Capability
               </h2>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                Our work sits at the intersection of plant biotechnology, biological inputs, food and nutrition,
-                diagnostics, circular bioeconomy and climate-smart agriculture.
-              </p>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                We do not simply conduct research — we take science through the full development pathway, from
-                laboratory and pilot environments, through validation and product development, to commercial
-                deployment and enterprise creation.
-              </p>
-              <p className="text-gray-600 leading-relaxed">
-                Biosentials is headquartered in Kano, Kano State, Nigeria — positioned at the heart of the
-                Sahel region's agricultural transformation.
-              </p>
+              <h3 className="font-semibold text-[#0f3d24] mb-2">Vision</h3>
+              <p className="text-gray-600 leading-relaxed mb-5">{company.vision}</p>
+              <h3 className="font-semibold text-[#0f3d24] mb-2">Mission</h3>
+              <p className="text-gray-600 leading-relaxed mb-5">{company.mission}</p>
+              <h3 className="font-semibold text-[#0f3d24] mb-2">Core Objective</h3>
+              <p className="text-gray-600 leading-relaxed mb-5">{company.objective}</p>
+              <p className="text-gray-600 leading-relaxed">Our geographic focus is Nigeria, Ghana, Kenya and Africa, supported by Global South technology partnerships. This focus does not imply offices, active contracts or established operations in each country.</p>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: 30 }}
@@ -88,47 +77,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Science to Impact chain */}
-      <section className="py-20 bg-[#f8f6f0]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-14"
-          >
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-[#0f3d24] mb-4">
-              Science → Technology → Impact
-            </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              We position ourselves across the full value chain — from scientific research to commercial deployment.
-            </p>
-          </motion.div>
-          <div className="flex flex-col lg:flex-row gap-4">
-            {scienceChain.map((item, i) => (
-              <motion.div
-                key={item.step}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="flex-1 relative"
-              >
-                <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm h-full">
-                  <span className="text-[#c9860a] font-bold text-sm mb-3 block">{item.step}</span>
-                  <h3 className="font-semibold text-[#0f3d24] text-lg mb-2">{item.label}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">{item.desc}</p>
-                </div>
-                {i < scienceChain.length - 1 && (
-                  <div className="hidden lg:flex absolute top-1/2 -right-2 z-10 items-center justify-center w-4 h-4 bg-[#c9860a] rounded-full">
-                    <ArrowRight size={10} className="text-white" />
-                  </div>
-                )}
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ValuePathway />
 
       {/* Values */}
       <section className="py-20 bg-white">
@@ -181,13 +130,13 @@ export default function AboutPage() {
               </div>
               <div>
                 <span className="text-[#c9860a] text-xs font-semibold uppercase tracking-wider mb-2 block">
-                  Recent Experience
+                  Institutional Support Experience
                 </span>
                 <h3 className="font-display text-2xl font-bold text-[#0f3d24] mb-3">
                   FARA AASW9 — 9th Africa Agriculture Science Week
                 </h3>
                 <p className="text-gray-600 leading-relaxed">
-                  Biosentials recently served as a local financial platform supporting the Forum for Agricultural
+                  Biosentials served as a local financial platform supporting the Forum for Agricultural
                   Research in Africa (FARA) during the 9th Africa Agriculture Science Week and 10th FARA General
                   Assembly held in Nigeria. Our role encompassed local financial administration, approved payment
                   execution, transaction recording and local operational support — demonstrating our institutional

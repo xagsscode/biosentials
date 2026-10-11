@@ -25,16 +25,16 @@ export default function TechnologyGateway() {
               Brazil–Africa Technology Gateway
             </h2>
             <p className="text-xl text-[#1a5c38] leading-relaxed max-w-lg">
-              Connecting proven tropical innovation with African opportunity
+              Connecting Technology Partnerships with African Enterprise Opportunities
             </p>
           </div>
           <div className="text-gray-600 leading-relaxed space-y-5 lg:pt-3">
-            <p>Biosentials identifies, evaluates and facilitates access to agricultural technologies, products and expertise from Brazil for adaptation and deployment in African production systems.</p>
-            <p>Drawing on our scientific and institutional networks across both regions, we support technology prospection, technical assessment, partner identification, adaptation, technology transfer and commercial deployment.</p>
+            <p>A platform intended to connect technology providers and African enterprises through technology sourcing, local adaptation, validation, transfer and commercial partnerships.</p>
+            <p>The proposed approach includes technology prospection in Brazil, technical assessment, partner identification, adaptation and transfer support for African production systems. Specific partnerships and deployment arrangements would be established through assessment and agreement.</p>
           </div>
         </div>
 
-        <h3 className="font-display text-2xl font-bold text-[#0f3d24] mb-6">Areas we prospect</h3>
+        <h3 className="font-display text-2xl font-bold text-[#0f3d24] mb-6">Illustrative Technology Areas</h3>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
           {areas.map(({ icon: Icon, title, detail }) => (
             <div key={title} className="p-6 sm:p-7 bg-white rounded-2xl border border-[#dce8df]">

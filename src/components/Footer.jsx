@@ -1,3 +1,4 @@
+import { company } from '../content/company';
 import { COMPANY_ADDRESS } from '../site';
 import { Link } from 'react-router-dom';
 import logo from '../assets/logo1.png';
@@ -18,8 +19,13 @@ export default function Footer() {
               />
             </div>
             <p className="text-green-200 text-sm leading-relaxed mb-5">
-              Science-led agrifood biotechnology for a more productive, resilient and circular Africa.
+              {company.seoDescription}
             </p>
+            <p className="font-semibold text-white text-sm mb-2">{company.name}</p>
+            <p className="text-green-100 text-sm mb-2">{company.tagline}</p>
+            <p className="text-green-100 text-sm mb-5">CAC Registration No. 1303133</p>
+            <p className="text-green-100 text-sm mb-3 break-all"><a className="underline underline-offset-4" href="mailto:biosentials@biosentials.com.ng">biosentials@biosentials.com.ng</a></p>
+            <p className="text-green-100 text-sm mb-5"><a className="underline underline-offset-4" href="https://biosentials.com.ng">biosentials.com.ng</a></p>
             <address className="text-green-100 text-sm leading-relaxed not-italic mb-5">{COMPANY_ADDRESS}</address>
             <Link
               to="/contact"
@@ -97,7 +103,7 @@ export default function Footer() {
           <p className="text-green-300 text-xs">
             © {new Date().getFullYear()} Biosentials Global Services Ltd. All rights reserved.
           </p>
-          <p className="text-green-400 text-xs">Nigeria</p>
+          <p className="text-green-100 text-xs max-w-lg leading-relaxed">{company.closing}</p>
         </div>
       </div>
     </footer>

@@ -10,14 +10,14 @@ const modules = [
     title: 'Clean Plant Factory',
     color: '#1a5c38',
     bgColor: '#e8f5ee',
-    desc: 'Tissue culture, nursery hardening and propagation of high-quality planting materials for commercial production systems.',
+    desc: 'Developing, validating and transferring tissue-culture, nursery and clean-plant protocols for client production systems.',
     points: [
-      'In vitro tissue culture laboratory',
-      'Acclimatisation and hardening facilities',
-      'Commercial-scale propagation systems',
-      'Quality control and certification',
+      'Tissue-culture laboratory design and protocols',
+      'Acclimatisation and hardening-system design',
+      'Commercial propagation-system development',
+      'Quality control and certification-readiness support',
       'Date palm, cactus and priority crops',
-      'Disease-free planting material production',
+      'Clean-plant testing and propagation protocols',
     ],
   },
   {
@@ -26,7 +26,7 @@ const modules = [
     title: 'Bioprocessing & Biological Inputs',
     color: '#c9860a',
     bgColor: '#fef3e2',
-    desc: 'Microbial technologies, bioprocessing and biological input development for agriculture, soil health and productive ecosystems.',
+    desc: 'Microbial process development, biological-input validation, quality assurance and training for transfer to client enterprises.',
     points: [
       'Microbial fermentation and bioprocessing',
       'Biofertilizer and inoculant production',
@@ -42,11 +42,11 @@ const modules = [
     title: 'Biomass-to-Value',
     color: '#1a5c38',
     bgColor: '#e8f5ee',
-    desc: 'Conversion of agricultural biomass and residues into feed, food, inputs and other higher-value products within a circular bioeconomy.',
+    desc: 'Developing and validating processes to convert biomass and residues into useful products, with operator training and commissioning support.',
     points: [
       'Cactus-based feed and silage production',
       'Crop-residue upgrading and valorisation',
-      'Feed blocks and pellet manufacturing',
+      'Feed-block and pellet-process development',
       'Bioconversion processes',
       'Multiple product streams from single feedstocks',
       'Circular production system design',
@@ -55,10 +55,10 @@ const modules = [
 ];
 
 const biofactoryBenefits = [
-  'Integrated production model reducing cost and risk',
-  'Multiple complementary revenue streams',
+  'Integrated system design and technical assessment',
+  'Business-model and value-stream assessment',
   'Circular use of biological resources',
-  'Scalable from pilot to commercial scale',
+  'Evidence-led progression from pilot to commercial application',
   'Partnership-ready platform for investors and industry',
   'Designed for Sahel and tropical African conditions',
 ];
@@ -67,9 +67,9 @@ export default function BiofactoryPage() {
   return (
     <>
       <PageHero
-        badge="Flagship Platform"
-        title="The Biosentials Biofactory"
-        description="An integrated model for translating biological resources and technologies into products, services and enterprise opportunities — linking clean plant production, bioprocessing and biomass valorisation."
+        badge="Biosentials Biofactory"
+        title="A Platform for Biological Technology Development and Transfer"
+        description="The Biofactory supports technology development, demonstration, validation, operator training, commissioning and transfer to client enterprises."
       />
 
       {/* Intro */}
@@ -85,21 +85,16 @@ export default function BiofactoryPage() {
                 About the Biofactory
               </span>
               <h2 className="font-display text-3xl md:text-4xl font-bold text-[#0f3d24] mb-6 leading-tight">
-                A platform, not just a facility.
+                Building Transferable Biological Production Capability
               </h2>
               <p className="text-gray-600 leading-relaxed mb-4">
-                The Biosentials Biofactory is a flagship integrated production concept — designed to connect
-                three complementary biological production streams into a single, efficient and commercially
-                viable enterprise model.
+                The Biosentials Biofactory is a technology-development and transfer platform. It brings together clean-plant systems, microbial technologies and biomass valorisation to develop and demonstrate biological production capabilities.
               </p>
               <p className="text-gray-600 leading-relaxed mb-4">
-                It is not simply a laboratory or a single facility. It is a systems approach to biological
-                production — where clean plants, microbial technologies and biomass valorisation work together
-                to create multiple value streams from shared resources.
+                Validated biological production modules can be designed, commissioned and transferred to companies, investors, cooperatives and institutions. Transfer can include know-how, SOPs, quality procedures and operator training.
               </p>
               <p className="text-gray-600 leading-relaxed mb-8">
-                The Biofactory is a central platform of Biosentials — one expression of our broader mission
-                to connect science, technology and enterprise.
+                Physical production may support demonstration, validation, training and strategically justified commercial activity. The modules below describe capabilities to develop and transfer, not verified installed facilities or current commercial production capacity.
               </p>
               <div className="space-y-3">
                 {biofactoryBenefits.map((b) => (
@@ -147,11 +142,10 @@ export default function BiofactoryPage() {
             className="text-center mb-14"
           >
             <h2 className="font-display text-3xl md:text-4xl font-bold text-[#0f3d24] mb-4">
-              Three integrated production modules
+              Three Transferable Technology Modules
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Each module delivers independent value — and together they create a circular, resilient
-              and commercially powerful production system.
+              Each module combines technical development with validation, operator readiness and transfer support. Deployment depends on the requirements and evidence for the client enterprise.
             </p>
           </motion.div>
 

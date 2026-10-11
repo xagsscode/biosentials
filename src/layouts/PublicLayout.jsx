@@ -1,15 +1,21 @@
+import { pageMetadata, applyMetadata } from '../content/seo';
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
 export default function PublicLayout() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    const label = pathname === '/' ? 'Science into practical solutions' : pathname.slice(1).split('/')[0].replaceAll('-', ' ');
-    document.title = `${label.charAt(0).toUpperCase() + label.slice(1)} | Biosentials`;
+    const metadata = pageMetadata[pathname] || (pathname.startsWith('/insights/') ? pageMetadata['/insights'] : { title: 'Page Not Found | Biosentials', description: 'Explore Biosentials science, technology and enterprise solutions.' });
+    applyMetadata(metadata, pathname);
   }, [pathname]);
+  useEffect(() => {
+    let target;
+    try { target = hash && document.getElementById(decodeURIComponent(hash.slice(1))); } catch { /* Ignore malformed fragment encoding. */ }
+    if (target) target.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname, hash]);
   return (
     <div className="min-h-screen flex flex-col">
       <a href="#main-content" className="skip-link">Skip to content</a>

@@ -14,6 +14,7 @@ export default function PartnersSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
           <h2 id="partners-title" className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#0f3d24] tracking-tight">Our Partners</h2>
+          <p className="text-gray-600 max-w-3xl mx-auto leading-relaxed mt-5">We serve businesses, research institutions, governments, investors and development partners seeking technology and independent enterprise capability.</p>
           <div aria-hidden="true" className="w-16 h-1 bg-[#c9860a] rounded-full mx-auto mt-5" />
         </div>
         <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">

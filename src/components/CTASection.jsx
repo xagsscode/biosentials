@@ -29,8 +29,7 @@ export default function CTASection() {
           Have a scientific, technological or commercial challenge?
         </h2>
         <p className="text-green-200 text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
-          Talk to Biosentials about technology development, clean planting materials, biological solutions,
-          food and nutrition innovation, Biofactory development or strategic partnerships.
+          Talk to Biosentials about technology development, local adaptation, validation, know-how transfer, operator readiness and enterprise capability.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link

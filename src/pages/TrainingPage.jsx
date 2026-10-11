@@ -121,8 +121,8 @@ export default function TrainingPage() {
     <>
       <PageHero
         badge="Training & Human Capital Development"
-        title="Building the People Behind Innovation."
-        description="Biosentials designs and delivers practical training and human capital development programmes that equip researchers, technicians, farmers, entrepreneurs, young professionals and institutions with the knowledge and practical skills required to adopt, develop and scale science- and technology-driven solutions."
+        title="Building the Capability to Operate and Scale Technology"
+        description="Biosentials connects capacity development with technology transfer, operator readiness, SOP adoption, technical and quality capability, production-system commissioning, and independent enterprise and institutional capability."
       />
 
       {/* Why Training Matters */}
@@ -297,12 +297,12 @@ export default function TrainingPage() {
                 <Target size={26} className="text-[#c9860a]" />
               </div>
               <div>
-                <p className="text-[#c9860a] font-bold text-4xl font-display">1,500+</p>
-                <p className="text-white font-semibold mt-1">Youth targeted for training and employment</p>
+                <p className="text-[#c9860a] font-bold text-4xl font-display">1,500</p>
+                <p className="text-white font-semibold mt-1">Youth — Proposed target</p>
                 <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 bg-amber-500/20 border border-amber-400/30 rounded-full">
                   <span className="w-2 h-2 rounded-full bg-amber-400 flex-shrink-0" />
                   <p className="text-amber-200 text-xs font-semibold">
-                    GreenPulse Concept Target — Not a current achievement
+                    Programme Concept — Proposed target, not an achieved result or verified production capacity
                   </p>
                 </div>
               </div>

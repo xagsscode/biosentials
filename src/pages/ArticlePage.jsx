@@ -1,3 +1,4 @@
+import { applyMetadata } from '../content/seo';
 import { useState, useEffect } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -38,8 +39,8 @@ export default function ArticlePage() {
   }, [slug]);
 
   useEffect(() => {
-    if (article) document.title = `${article.seoTitle || article.title} | Biosentials`;
-  }, [article]);
+    if (article) applyMetadata({ title: `${article.seoTitle || article.title} | Biosentials`, description: article.seoDescription || article.excerpt || 'Scientific and technology insights from Biosentials.', type: 'article' }, `/insights/${encodeURIComponent(slug)}`);
+  }, [article, slug]);
 
   if (loading) return <div className="pt-20"><Skeleton /></div>;
   if (notFound) return <Navigate to="/insights" replace />;

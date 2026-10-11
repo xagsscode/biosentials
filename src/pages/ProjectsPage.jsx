@@ -1,32 +1,8 @@
+import { greenPulseTargets, targetDisclaimer } from '../content/company';
 import { motion } from 'framer-motion';
 import { AlertTriangle, Leaf, Users, Sprout, CheckCircle } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import CTASection from '../components/CTASection';
-
-const greenPulseTargets = [
-  { value: '20,000+', label: 'Farmers targeted', icon: Users },
-  { value: '1,500', label: 'Youth targeted for training and employment', icon: GraduationIcon },
-  { value: '50,000+', label: 'Households targeted', icon: HomeIcon },
-  { value: '10,000 MT', label: 'Annual feed-production ambition', icon: Sprout },
-];
-
-function GraduationIcon({ size, className }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className}>
-      <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-      <path d="M6 12v5c3 3 9 3 12 0v-5" />
-    </svg>
-  );
-}
-
-function HomeIcon({ size, className }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className}>
-      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-      <polyline points="9 22 9 12 15 12 15 22" />
-    </svg>
-  );
-}
 
 const programmeAreas = [
   {
@@ -55,7 +31,7 @@ export default function ProjectsPage() {
       <PageHero
         badge="Projects & Initiatives"
         title="Building solutions for scale."
-        description="Our portfolio combines commercial services, technology development and larger integrated transformation concepts — from demonstration pilots to transformative regional programmes."
+        description="Our initiatives connect technology development, validation and transfer with enterprise opportunities. Programme targets and development pathways are distinguished from achieved results."
       />
 
       {/* Disclaimer banner */}
@@ -86,12 +62,13 @@ export default function ProjectsPage() {
                   Integrated Bioeconomy Concept
                 </span>
                 <span className="inline-block px-3 py-1 bg-amber-100 text-amber-700 text-xs font-semibold rounded-full">
-                  Concept Stage
+                  Programme Concept
                 </span>
               </div>
               <h2 className="font-display text-3xl md:text-4xl font-bold text-[#0f3d24] mb-5 leading-tight">
                 Sahel GreenPulse
               </h2>
+              <h3 className="font-display text-xl font-semibold text-[#1a5c38] mb-4">An Integrated Bioeconomy Programme Concept for Kano and the Wider Sahel</h3>
               <p className="text-gray-600 leading-relaxed mb-5">
                 An integrated bioeconomy concept for Kano and the wider Sahel, linking clean planting
                 materials, cactus-based feed, biological solutions, biomass valorisation and agrifood
@@ -136,17 +113,13 @@ export default function ProjectsPage() {
                   </span>
                 </div>
                 <p className="text-amber-800 text-xs mb-5 leading-relaxed">
-                  The figures below are concept-stage targets and development ambitions. They are not
-                  current achievements or confirmed outcomes.
+                  {targetDisclaimer}
                 </p>
                 <div className="grid grid-cols-2 gap-4">
                   {greenPulseTargets.map((t) => (
                     <div key={t.label} className="bg-white rounded-xl p-4 border border-amber-100 text-center">
-                      <div className="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center mx-auto mb-2">
-                        <t.icon size={18} className="text-amber-600" />
-                      </div>
                       <p className="font-display font-bold text-2xl text-[#0f3d24] mb-1">{t.value}</p>
-                      <p className="text-gray-600 text-xs leading-tight">{t.label}</p>
+                      <p className="text-gray-600 text-xs leading-tight">{t.label} — {t.status}</p>
                     </div>
                   ))}
                 </div>
@@ -180,13 +153,12 @@ export default function ProjectsPage() {
                 <Leaf size={28} className="text-[#c9860a]" />
               </div>
               <span className="inline-block px-3 py-1 bg-white/15 text-green-100 text-xs font-semibold rounded-full mb-4">
-                Developing Pathway
+                In Development
               </span>
-              <h2 className="font-display text-3xl font-bold text-white mb-4">Date Palm Platform</h2>
+              <h2 className="font-display text-3xl font-bold text-white mb-4">Developing an Integrated Date Palm Technology Pathway</h2>
               <p className="text-green-200 leading-relaxed mb-6">
                 A developing pathway for clean date-palm planting material, nursery establishment,
-                acclimatisation and future commercial propagation — targeting the significant demand
-                for certified, disease-free date palm planting material in northern Nigeria and the Sahel.
+                acclimatisation, future commercial propagation, plantation development and market opportunities. Not every stage is operational; deployment depends on validation and enterprise readiness.
               </p>
               <div className="space-y-3">
                 {[
@@ -195,6 +167,7 @@ export default function ProjectsPage() {
                   'Variety selection and source material assessment',
                   'Nursery establishment pathways',
                   'Commercial propagation scale-up planning',
+                  'Plantation development planning',
                   'Market and partnership development',
                 ].map((pt) => (
                   <div key={pt} className="flex items-start gap-2.5">

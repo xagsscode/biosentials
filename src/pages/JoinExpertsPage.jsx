@@ -207,8 +207,8 @@ export default function JoinExpertsPage() {
     <>
       <PageHero
         badge="Join Our Experts"
-        title="Bring your expertise to science, technology and innovation."
-        description="Biosentials works across biotechnology, agrifood innovation, technology development, research, commercialisation and sustainable development. We welcome qualified professionals, researchers, technical specialists and subject-matter experts interested in contributing to projects, programmes and partnerships."
+        title="Bring Your Expertise to Technology Development and Transfer"
+        description="Contribute scientific expertise to opportunity assessment, technology development, validation, know-how transfer and implementation. We welcome professionals who can strengthen operator readiness, quality capability and independently operated African enterprises."
       />
 
       {/* Who We're Looking For */}

@@ -9,16 +9,17 @@ const navLinks = [
   { label: 'About', to: '/about' },
   { label: 'Solutions', to: '/solutions' },
   {
-    label: 'Platforms',
+    label: 'Platforms & Initiatives',
     children: [
       { label: 'Biofactory', to: '/biofactory' },
-      { label: 'Technology & Innovation', to: '/technology' },
+      { label: 'Projects & Initiatives', to: '/projects' },
+      { label: 'Training & Human Capital', to: '/training-human-capital' },
     ],
   },
-  { label: 'Projects', to: '/projects' },
-  { label: 'Partners', to: '/partners' },
+  { label: 'Technology & Innovation', to: '/technology' },
+  { label: 'Partnerships', to: '/partners' },
   { label: 'Insights', to: '/insights' },
-  { label: 'Training', to: '/training-human-capital' },
+  { label: 'Contact', to: '/contact' },
 ];
 
 export default function Navbar() {
@@ -40,19 +41,19 @@ export default function Navbar() {
         scrolled ? 'bg-white shadow-md' : 'bg-white/95 backdrop-blur-sm'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 xl:px-8">
-        <div className="flex items-center justify-between h-16 xl:h-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 2xl:px-8">
+        <div className="flex items-center justify-between h-16 2xl:h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center flex-shrink-0">
             <img
               src={logo}
               alt="Biosentials Global Services Ltd"
-              className="h-10 xl:h-12 w-auto object-contain"
+              className="h-10 2xl:h-12 w-auto object-contain"
             />
           </Link>
 
           {/* Desktop nav */}
-          <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-1">
+          <nav aria-label="Main navigation" className="hidden 2xl:flex items-center gap-1">
             {navLinks.map((link) =>
               link.children ? (
                 <div
@@ -123,7 +124,7 @@ export default function Navbar() {
           {/* Mobile hamburger */}
           <button
             onClick={() => setOpen(!open)}
-            className="xl:hidden p-2 rounded-md text-gray-700 hover:text-[#1a5c38] hover:bg-[#e8f5ee] transition-colors"
+            className="2xl:hidden p-2 rounded-md text-gray-700 hover:text-[#1a5c38] hover:bg-[#e8f5ee] transition-colors"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-navigation"
@@ -142,7 +143,7 @@ export default function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
             id="mobile-navigation"
-            className="xl:hidden bg-white border-t border-gray-100 overflow-y-auto max-h-[calc(100dvh-4rem)]"
+            className="2xl:hidden bg-white border-t border-gray-100 overflow-y-auto max-h-[calc(100dvh-4rem)]"
           >
             <div className="px-4 py-4 space-y-1">
               {navLinks.map((link) =>
