@@ -15,14 +15,13 @@ const STATUS_COLORS = {
 
 function EnquiryDetail({ enquiry, onClose, onAction }) {
   return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="fixed inset-0 bg-black/40 z-50 flex items-start justify-center p-4 pt-16 overflow-y-auto"
-        onClick={(e) => e.target === e.currentTarget && onClose()}
-      >
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 bg-black/40 z-50 flex items-start justify-center p-4 pt-16 overflow-y-auto"
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+    >
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -95,7 +94,6 @@ function EnquiryDetail({ enquiry, onClose, onAction }) {
           </div>
         </motion.div>
       </motion.div>
-    </AnimatePresence>
   );
 }
 
@@ -128,25 +126,39 @@ export default function AdminContacts() {
       if (action === 'delete') {
         await deleteDocument('contacts', id);
         setEnquiries((prev) => prev.filter((e) => e.id !== id));
+        if (selected?.id === id) setSelected(null);
         showToast('Enquiry deleted.');
       } else {
         await updateDocument('contacts', id, { status: action });
         setEnquiries((prev) =>
           prev.map((e) => (e.id === id ? { ...e, status: action } : e))
         );
+        if (selected?.id === id) {
+          if (action === 'archived') setSelected(null);
+          else setSelected((prev) => (prev ? { ...prev, status: action } : null));
+        }
         showToast(`Marked as ${action}.`);
       }
-      if (selected?.id === id) setSelected(null);
     } catch {
       showToast('Action failed.', 'error');
     }
   }
 
-  // Mark as read when opened
+  // Mark as read when opened without closing the modal
   async function openEnquiry(enquiry) {
-    setSelected(enquiry);
     if (enquiry.status === 'unread') {
-      await handleAction(enquiry.id, 'read');
+      const updated = { ...enquiry, status: 'read' };
+      setSelected(updated);
+      try {
+        await updateDocument('contacts', enquiry.id, { status: 'read' });
+        setEnquiries((prev) =>
+          prev.map((e) => (e.id === enquiry.id ? updated : e))
+        );
+      } catch {
+        // Non-blocking; modal remains open
+      }
+    } else {
+      setSelected(enquiry);
     }
   }
 
@@ -176,13 +188,16 @@ export default function AdminContacts() {
         </motion.div>
       )}
 
-      {selected && (
-        <EnquiryDetail
-          enquiry={selected}
-          onClose={() => setSelected(null)}
-          onAction={handleAction}
-        />
-      )}
+      <AnimatePresence>
+        {selected && (
+          <EnquiryDetail
+            key={selected.id}
+            enquiry={selected}
+            onClose={() => setSelected(null)}
+            onAction={handleAction}
+          />
+        )}
+      </AnimatePresence>
 
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">

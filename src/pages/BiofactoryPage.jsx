@@ -120,7 +120,7 @@ export default function BiofactoryPage() {
                       <m.icon size={20} className="text-[#c9860a]" />
                     </div>
                     <div>
-                      <span className="text-[#c9860a] text-xs font-bold">{m.number}</span>
+                      <span className="font-mono text-[#c9860a] text-xs font-bold">{m.number}</span>
                       <h4 className="font-semibold text-white text-sm">{m.title}</h4>
                       <p className="text-green-200 text-xs mt-1 leading-relaxed">{m.desc}</p>
                     </div>
@@ -155,16 +155,16 @@ export default function BiofactoryPage() {
                 key={m.title}
                 initial={{ opacity: 0, y: 25 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, amount: 0.12 }}
                 transition={{ delay: i * 0.15 }}
-                className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
+                className="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#dce8df] hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
               >
                 <div
                   className="p-6"
                   style={{ backgroundColor: m.bgColor }}
                 >
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-4xl font-display font-bold text-gray-200">{m.number}</span>
+                    <span className="text-4xl font-mono font-bold text-gray-300">{m.number}</span>
                     <div
                       className="w-12 h-12 rounded-xl flex items-center justify-center"
                       style={{ backgroundColor: `${m.color}20` }}

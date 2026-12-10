@@ -53,24 +53,23 @@ function ExpertDetailModal({ expert, onClose, onStatusChange, onSaveNote }) {
   async function handleDownloadCV() {
     try {
       const url = await getFileUrl(expert.cvUrl.replace(/^https?:\/\/[^/]+\/[^/]+\/o\//, '').split('?')[0].replace(/%2F/g, '/'));
-      window.open(url, '_blank');
+      window.open(url, '_blank', 'noopener,noreferrer');
     } catch {
       // fallback: open stored URL directly
-      if (expert.cvUrl) window.open(expert.cvUrl, '_blank');
+      if (expert.cvUrl) window.open(expert.cvUrl, '_blank', 'noopener,noreferrer');
     }
   }
 
   const qualifications = Array.isArray(expert.qualifications) ? expert.qualifications : [];
 
   return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="fixed inset-0 bg-black/50 z-50 flex items-start justify-center p-4 pt-16 overflow-y-auto"
-        onClick={e => e.target === e.currentTarget && onClose()}
-      >
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 bg-black/50 z-50 flex items-start justify-center p-4 pt-16 overflow-y-auto"
+      onClick={e => e.target === e.currentTarget && onClose()}
+    >
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -272,7 +271,6 @@ function ExpertDetailModal({ expert, onClose, onStatusChange, onSaveNote }) {
           </div>
         </motion.div>
       </motion.div>
-    </AnimatePresence>
   );
 }
 
@@ -362,14 +360,17 @@ export default function AdminExperts() {
         </motion.div>
       )}
 
-      {selected && (
-        <ExpertDetailModal
-          expert={selected}
-          onClose={() => setSelected(null)}
-          onStatusChange={handleStatusChange}
-          onSaveNote={handleSaveNote}
-        />
-      )}
+      <AnimatePresence>
+        {selected && (
+          <ExpertDetailModal
+            key={selected.id}
+            expert={selected}
+            onClose={() => setSelected(null)}
+            onStatusChange={handleStatusChange}
+            onSaveNote={handleSaveNote}
+          />
+        )}
+      </AnimatePresence>
 
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
@@ -495,7 +496,7 @@ export default function AdminExperts() {
                         <div className="flex items-center justify-end gap-1">
                           {e.cvUrl && (
                             <button
-                              onClick={() => window.open(e.cvUrl, '_blank')}
+                              onClick={() => window.open(e.cvUrl, '_blank', 'noopener,noreferrer')}
                               title="View CV"
                               className="p-2 rounded-lg hover:bg-gray-100 text-gray-400 hover:text-[#1a5c38] transition-colors">
                               <FileText size={14} />

@@ -118,7 +118,7 @@ export default function ProjectsPage() {
                 <div className="grid grid-cols-2 gap-4">
                   {greenPulseTargets.map((t) => (
                     <div key={t.label} className="bg-white rounded-xl p-4 border border-amber-100 text-center">
-                      <p className="font-display font-bold text-2xl text-[#0f3d24] mb-1">{t.value}</p>
+                      <p className="font-mono font-bold text-2xl text-[#0f3d24] mb-1">{t.value}</p>
                       <p className="text-gray-600 text-xs leading-tight">{t.label} — {t.status}</p>
                     </div>
                   ))}
@@ -236,12 +236,12 @@ export default function ProjectsPage() {
                 key={prog.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, amount: 0.12 }}
                 transition={{ delay: i * 0.1 }}
-                className="p-7 bg-[#f8f6f0] rounded-2xl border border-gray-100 hover:shadow-md transition-shadow"
+                className="group p-7 bg-[#f8f6f0] rounded-2xl border border-[#dce8df] hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
               >
-                <div className="w-12 h-12 bg-[#e8f5ee] rounded-xl flex items-center justify-center mb-5">
-                  <prog.icon size={22} className="text-[#1a5c38]" />
+                <div className="w-12 h-12 bg-[#e8f5ee] group-hover:bg-[#1a5c38] rounded-xl flex items-center justify-center mb-5 transition-colors">
+                  <prog.icon size={22} className="text-[#1a5c38] group-hover:text-white transition-colors" />
                 </div>
                 <h3 className="font-display text-xl font-bold text-[#0f3d24] mb-3">{prog.title}</h3>
                 <p className="text-gray-600 text-sm leading-relaxed mb-5">{prog.desc}</p>

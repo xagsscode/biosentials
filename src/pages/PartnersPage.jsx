@@ -110,13 +110,13 @@ export default function PartnersPage() {
                 key={pt.title}
                 initial={{ opacity: 0, y: 25 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, amount: 0.12 }}
                 transition={{ delay: (i % 2) * 0.1 }}
-                className="p-7 bg-[#f8f6f0] rounded-2xl border border-gray-100 hover:shadow-md transition-all"
+                className="group p-7 bg-[#f8f6f0] rounded-2xl border border-[#dce8df] hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="flex items-start gap-4 mb-5">
-                  <div className="w-12 h-12 bg-[#e8f5ee] rounded-xl flex items-center justify-center flex-shrink-0">
-                    <pt.icon size={22} className="text-[#1a5c38]" />
+                  <div className="w-12 h-12 bg-[#e8f5ee] group-hover:bg-[#1a5c38] rounded-xl flex items-center justify-center flex-shrink-0 transition-colors">
+                    <pt.icon size={22} className="text-[#1a5c38] group-hover:text-white transition-colors" />
                   </div>
                   <div>
                     <h3 className="font-display text-xl font-bold text-[#0f3d24] leading-tight">{pt.title}</h3>

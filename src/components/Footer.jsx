@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { company } from '../content/company';
 import { COMPANY_ADDRESS } from '../site';
-import { Link } from 'react-router-dom';
 import logo from '../assets/logo1.png';
 
 export default function Footer() {
@@ -23,21 +24,30 @@ export default function Footer() {
             </p>
             <p className="font-semibold text-white text-sm mb-2">{company.name}</p>
             <p className="text-green-100 text-sm mb-2">{company.tagline}</p>
-            <p className="text-green-100 text-sm mb-5">CAC Registration No. 1303133</p>
-            <p className="text-green-100 text-sm mb-3 break-all"><a className="underline underline-offset-4" href="mailto:biosentials@biosentials.com.ng">biosentials@biosentials.com.ng</a></p>
-            <p className="text-green-100 text-sm mb-5"><a className="underline underline-offset-4" href="https://biosentials.com.ng">biosentials.com.ng</a></p>
+            <p className="font-mono text-green-100 text-xs mb-5">CAC Registration No. 1303133</p>
+            <p className="text-green-100 text-sm mb-3 break-all">
+              <a className="underline underline-offset-4 hover:text-white transition-colors" href="mailto:biosentials@biosentials.com.ng">
+                biosentials@biosentials.com.ng
+              </a>
+            </p>
+            <p className="text-green-100 text-sm mb-5">
+              <a className="underline underline-offset-4 hover:text-white transition-colors" href="https://biosentials.com.ng">
+                biosentials.com.ng
+              </a>
+            </p>
             <address className="text-green-100 text-sm leading-relaxed not-italic mb-5">{COMPANY_ADDRESS}</address>
             <Link
               to="/contact"
-              className="inline-block px-5 py-2.5 bg-[#c9860a] text-white text-sm font-semibold rounded-full hover:bg-[#b5780a] transition-colors"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 bg-[#c9860a] text-white text-sm font-semibold rounded-full hover:bg-[#b5780a] transition-all hover:-translate-y-0.5"
             >
               Get In Touch
+              <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
 
           {/* Company links */}
           <div>
-            <h4 className="font-semibold text-white mb-4 text-sm uppercase tracking-wider">Company</h4>
+            <h2 className="font-semibold text-white mb-4 text-sm uppercase tracking-wider">Company</h2>
             <ul className="space-y-2.5">
               {[
                 { label: 'About Biosentials', to: '/about' },
@@ -50,7 +60,7 @@ export default function Footer() {
                 <li key={l.to}>
                   <Link
                     to={l.to}
-                    className="text-green-200 hover:text-white text-sm transition-colors"
+                    className="inline-block text-green-200 hover:text-white hover:translate-x-1 text-sm transition-all"
                   >
                     {l.label}
                   </Link>
@@ -61,7 +71,7 @@ export default function Footer() {
 
           {/* Platforms links */}
           <div>
-            <h4 className="font-semibold text-white mb-4 text-sm uppercase tracking-wider">Platforms</h4>
+            <h2 className="font-semibold text-white mb-4 text-sm uppercase tracking-wider">Platforms</h2>
             <ul className="space-y-2.5">
               {[
                 { label: 'Biofactory', to: '/biofactory' },
@@ -72,7 +82,7 @@ export default function Footer() {
                 <li key={l.label}>
                   <Link
                     to={l.to}
-                    className="text-green-200 hover:text-white text-sm transition-colors"
+                    className="inline-block text-green-200 hover:text-white hover:translate-x-1 text-sm transition-all"
                   >
                     {l.label}
                   </Link>
@@ -83,15 +93,16 @@ export default function Footer() {
 
           {/* Join Experts CTA */}
           <div>
-            <h4 className="font-semibold text-white mb-4 text-sm uppercase tracking-wider">Expert Network</h4>
+            <h2 className="font-semibold text-white mb-4 text-sm uppercase tracking-wider">Expert Network</h2>
             <p className="text-green-200 text-sm mb-4 leading-relaxed">
               Are you a researcher, specialist or technical expert? Join our growing network of professionals.
             </p>
             <Link
               to="/join-our-experts"
-              className="inline-block px-5 py-2.5 bg-white/15 text-white text-sm font-semibold rounded-full hover:bg-white/25 transition-colors border border-white/20"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 bg-white/15 text-white text-sm font-semibold rounded-full hover:bg-white/25 transition-all border border-white/20 hover:-translate-y-0.5"
             >
               Join Our Experts
+              <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </div>

@@ -98,14 +98,14 @@ export default function AboutPage() {
                 key={v.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, amount: 0.12 }}
                 transition={{ delay: i * 0.08 }}
-                className="p-6 bg-[#f8f6f0] rounded-2xl border border-gray-100"
+                className="group p-6 bg-[#f8f6f0] rounded-2xl border border-[#dce8df] hover:border-[#1a5c38]/35 hover:shadow-md hover:-translate-y-1 transition-all duration-300"
               >
-                <div className="w-12 h-12 bg-[#e8f5ee] rounded-xl flex items-center justify-center mb-4">
-                  <v.icon size={22} className="text-[#1a5c38]" />
+                <div className="w-12 h-12 bg-[#e8f5ee] group-hover:bg-[#1a5c38] rounded-xl flex items-center justify-center mb-4 transition-colors">
+                  <v.icon size={22} className="text-[#1a5c38] group-hover:text-white transition-colors" />
                 </div>
-                <h3 className="font-semibold text-[#0f3d24] text-lg mb-2">{v.title}</h3>
+                <h3 className="font-display font-semibold text-[#0f3d24] text-lg mb-2">{v.title}</h3>
                 <p className="text-gray-600 text-sm leading-relaxed">{v.desc}</p>
               </motion.div>
             ))}

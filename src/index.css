@@ -9,8 +9,9 @@
   --color-brand-gold: #c9860a;
   --color-brand-ochre: #d4a017;
   --color-off-white: #f8f6f0;
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
 * {
@@ -22,14 +23,40 @@ html {
 }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--font-sans);
   background-color: #f8f6f0;
   color: #1a1a1a;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .font-display {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Custom animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -14px, 0) scale(1.03); }
+}
+
+@keyframes pulseRing {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.06); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 9s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 5s ease-in-out infinite;
 }
 
 /* Scrollbar */
@@ -59,8 +86,8 @@ body {
 }
 
 /* Prose for article content */
-.prose h2 { font-size: 1.5rem; font-weight: 700; color: #0f3d24; margin: 1.5rem 0 0.75rem; }
-.prose h3 { font-size: 1.25rem; font-weight: 600; color: #1a5c38; margin: 1.25rem 0 0.5rem; }
+.prose h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: #0f3d24; margin: 1.5rem 0 0.75rem; }
+.prose h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: #1a5c38; margin: 1.25rem 0 0.5rem; }
 .prose p { margin-bottom: 1rem; line-height: 1.75; color: #374151; }
 .prose ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
 .prose li { margin-bottom: 0.5rem; color: #374151; line-height: 1.75; }

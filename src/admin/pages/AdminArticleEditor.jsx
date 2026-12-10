@@ -187,11 +187,9 @@ export default function AdminArticleEditor() {
               <Eye size={15} /> Publish
             </button>
           )}
-          {form.status === 'published' && (
+          {isEdit && form.status === 'published' && (
             <button
               onClick={async () => {
-                handleChange('status', 'draft');
-                // Give state a tick to update before saving
                 setSaving(true);
                 try {
                   await updateDocument('articles', id, { status: 'draft' });
@@ -219,7 +217,7 @@ export default function AdminArticleEditor() {
             ) : (
               <Save size={15} />
             )}
-            {saving ? 'Saving…' : 'Save Draft'}
+            {saving ? 'Saving…' : form.status === 'published' ? 'Update Article' : 'Save Draft'}
           </button>
         </div>
       </div>

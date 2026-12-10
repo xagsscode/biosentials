@@ -211,9 +211,9 @@ export default function TrainingPage() {
                     <area.icon size={22} style={{ color: area.color }} />
                   </div>
                   <div>
-                    <h2 className="font-display text-xl font-bold text-[#0f3d24] leading-tight mb-1">
+                    <h3 className="font-display text-xl font-bold text-[#0f3d24] leading-tight mb-1">
                       {area.title}
-                    </h2>
+                    </h3>
                     <p className="text-[#c9860a] text-sm font-medium">{area.subtitle}</p>
                   </div>
                 </div>
@@ -297,7 +297,7 @@ export default function TrainingPage() {
                 <Target size={26} className="text-[#c9860a]" />
               </div>
               <div>
-                <p className="text-[#c9860a] font-bold text-4xl font-display">1,500</p>
+                <p className="text-[#c9860a] font-bold text-4xl font-mono">1,500</p>
                 <p className="text-white font-semibold mt-1">Youth — Proposed target</p>
                 <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 bg-amber-500/20 border border-amber-400/30 rounded-full">
                   <span className="w-2 h-2 rounded-full bg-amber-400 flex-shrink-0" />

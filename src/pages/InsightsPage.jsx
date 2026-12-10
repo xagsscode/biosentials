@@ -21,9 +21,9 @@ function ArticleCard({ article, index }) {
     <motion.article
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
+      viewport={{ once: true, amount: 0.12 }}
       transition={{ delay: (index % 3) * 0.08 }}
-      className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg transition-all group"
+      className="bg-white rounded-2xl overflow-hidden border border-[#dce8df] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group"
     >
       {/* Image */}
       <div className="aspect-[16/9] bg-gradient-to-br from-[#1a5c38] to-[#2d7a4f] overflow-hidden">
